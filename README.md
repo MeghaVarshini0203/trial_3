@@ -1,167 +1,150 @@
-# <App Name>
+# Cashora — ATM Safety Education
 
-> **Chest No:** `<Chest Number>`  
 > **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Package ID:** `com.cashora.app`  
+> **Version:** `1.0.0+1`  
+> **Status:** Initial Foundation & Navigation Shell Configured
 
 ---
 
-## Description
+## Project Overview
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+**Cashora** is a Flutter Android application designed to educate users on safe ATM usage, fraud prevention, and emergency response without ever collecting or storing sensitive banking data such as PINs, OTPs, card numbers, or account credentials. It provides structured safety modules, a pre-transaction readiness checklist, and an interactive knowledge quiz inside a responsive Material Design 3 interface with light and dark modes.
 
 ---
 
-## Outcome
+## Problem Statement
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
+ATM users—especially first-time cardholders, senior citizens, and travelers—frequently encounter physical and social-engineering threats at cash machines, including:
+- Card skimmers and tampered reader bezels
+- Shoulder surfing and hidden pinhole cameras over keypads
+- Distraction scams or unsolicited "help" when a card is retained
+- Uncertainty about immediate steps to take when cash is not dispensed or a card is trapped
 
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+Existing banking portals rarely offer an offline-friendly, interactive, hands-on safety guide that users can review before or during an ATM visit. Cashora addresses this gap with clear, actionable, zero-credential ATM safety education.
 
 ---
 
-## Technology Used
+## Objectives
 
-| Category | Technology / Tool |
+1. **Educate on Hardware & PIN Safety:** Help users identify physical tampering, skimming overlays, and PIN-exposure risks.
+2. **Provide Actionable Pre-Visit Verification:** Offer an interactive 6-point ATM safety checklist with live progress tracking.
+3. **Reinforce Learning via Assessment:** Include an interactive ATM safety quiz with instant explanations and score feedback.
+4. **Ensure Accessible Material 3 UX:** Deliver a clean Navy Blue (`#0F2744`), Teal (`#0D9488`), and White (`#FFFFFF`) Material Design 3 interface supporting both light and dark modes and responsive layouts (`NavigationBar` on mobile, `NavigationRail` on wider screens).
+5. **Maintain Strict Privacy:** Never request, process, or store real ATM PINs, OTPs, card numbers, or banking credentials.
+
+---
+
+## Technology Stack
+
+| Category | Technology / Package |
 |---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| **Framework** | Flutter `3.50.3` (stable) |
+| **Language** | Dart `^3.14.3` |
+| **UI System** | Material Design 3 (`material_ui: ^1.14.0`) |
+| **Local Persistence** | `shared_preferences: ^2.5.3` |
+| **Linting & Analysis** | `flutter_lints: ^6.0.0`, `flutter analyze` |
+| **Testing** | `flutter_test` |
+| **Android Config** | Gradle Kotlin DSL (`com.cashora.app`, `android:label="Cashora"`) |
 
 ---
 
-## Key Features
+## Architecture
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+Cashora follows a modular, layered Flutter architecture separating configuration, theming, routing, and feature screens:
 
----
+```mermaid
+flowchart TD
+    Main["main.dart<br/>Entry Point"] --> App["app.dart<br/>CashoraApp (ThemeMode + Shell State)"]
+    App --> Theme["theme/app_theme.dart<br/>Material 3 Light & Dark Themes"]
+    App --> Routes["routes/app_routes.dart<br/>CashoraTab & AppRoutes"]
+    App --> Shell["_CashoraShell<br/>Responsive NavigationBar / NavigationRail"]
+    Shell --> Home["screens/home_screen.dart<br/>Dashboard & Theme Toggle"]
+    Shell --> Modules["screens/modules_screen.dart<br/>ATM Safety Modules + Detail Sheet"]
+    Shell --> Checklist["screens/checklist_screen.dart<br/>Interactive 6-Point Safety Checklist"]
+    Shell --> Quiz["screens/quiz_screen.dart<br/>ATM Safety Quiz & Explanations"]
+```
 
-## Screenshots
+### Navigation Flow
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
-
----
-
-## Project Structure
-
-```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+```mermaid
+flowchart LR
+    Root["/ (Root Shell)"] --> Home["Home (/home)"]
+    Root --> Modules["Modules (/modules)"]
+    Root --> Checklist["Checklist (/checklist)"]
+    Root --> Quiz["Quiz (/quiz)"]
+    Home -- "Safety Modules CTA / Pillar" --> Modules
+    Home -- "Pre-Visit Checklist Pillar" --> Checklist
+    Home -- "Take Quiz CTA / Pillar" --> Quiz
+    Modules -- "Tap Module Card" --> Sheet["Modal Bottom Sheet<br/>Step-by-Step Guidance"]
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Folder Structure
+
+```text
+greatest/
+├── Source-Code/
+│   ├── android/
+│   │   └── app/
+│   │       ├── build.gradle.kts                 # namespace & applicationId: com.cashora.app
+│   │       └── src/main/
+│   │           ├── AndroidManifest.xml          # android:label="Cashora"
+│   │           └── kotlin/com/cashora/app/
+│   │               └── MainActivity.kt
+│   ├── lib/
+│   │   ├── core/
+│   │   │   └── app_constants.dart               # App name, tagline, version, privacy notice
+│   │   ├── models/                              # Reserved for domain models
+│   │   ├── providers/                           # Reserved for state providers
+│   │   ├── routes/
+│   │   │   └── app_routes.dart                  # CashoraTab enum & AppRoutes constants
+│   │   ├── screens/
+│   │   │   ├── home_screen.dart                 # Hero banner, pillars, theme toggle
+│   │   │   ├── modules_screen.dart              # Safety modules & detail bottom sheets
+│   │   │   ├── checklist_screen.dart            # Interactive checklist & progress bar
+│   │   │   └── quiz_screen.dart                 # Interactive quiz with explanations
+│   │   ├── services/                            # Reserved for local persistence services
+│   │   ├── theme/
+│   │   │   └── app_theme.dart                   # Navy/Teal/White Material 3 light & dark themes
+│   │   ├── utils/                               # Reserved for utilities
+│   │   ├── widgets/                             # Reserved for shared widgets
+│   │   ├── app.dart                             # CashoraApp & responsive _CashoraShell
+│   │   └── main.dart                            # Application entry point
+│   ├── test/
+│   │   └── widget_test.dart                     # Navigation & theme toggle widget tests
+│   └── pubspec.yaml                             # Package name: cashora, SDK ^3.14.3
+├── apk/                                         # Release APK output directory
+├── assets/                                      # App icons & screenshots
+├── CHANGELOG.md                                 # Commit progression log
+├── DEVELOPMENT_LOG.md                           # Stage-by-stage development & verification log
+└── README.md                                    # Project documentation
+```
+
+---
+
+## Getting Started
 
 ### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+- Flutter SDK `3.50.3` or compatible (`Dart ^3.14.3`)
+- Android Studio / Android SDK & JDK 17
 
-### Run Locally
+### Run & Verify Locally
 ```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
 cd Source-Code
 flutter pub get
-
-# 3. Run the app
+flutter analyze
+flutter test
 flutter run
 ```
 
-### Build Release APK
-```bash
-cd Source-Code
-flutter build apk --release
-```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
-
 ---
 
-## Testing & Verification
+## Verification Summary
 
 | Check | Command | Result |
 |---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+| Dependencies | `flutter pub get` | Passed |
+| Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
+| Widget Tests | `flutter test` | Passed (`2` tests passed) |
