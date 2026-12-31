@@ -293,3 +293,23 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`20` tests passed across all test suites).
+
+---
+
+## Stage 15: Global Search (Lessons, Fraud, Rights, Solutions & Tips)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/global_search_item.dart` (`SearchSourceType`, `GlobalSearchItem`, `GlobalSearchIndex`) indexing all Cashora content:
+  - Lessons (`SafetyModule.catalog`)
+  - Fraud Types (`FraudThreat.catalog`)
+  - Customer Rights (`CustomerRight.catalog`)
+  - ATM Problems & Solutions (`AtmSolution.catalog`)
+  - Safety Tips (`GlobalSearchIndex.safetyTips`)
+- Created `Source-Code/lib/screens/global_search_screen.dart` (`GlobalSearchScreen`) with clickable suggestion chips, badged matching results with direct navigation, and a clear no-results state with `Clear Search`.
+- Registered `AppRoutes.search` in `app_routes.dart` & `app.dart`, and added a `Global Search` action in `home_screen.dart`.
+- Added `Source-Code/test/global_search_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`21` tests passed across all test suites).
