@@ -23,3 +23,27 @@
 - `flutter pub get`: Passed.
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (2 widget tests: navigation tab switching and light/dark theme toggle).
+
+---
+
+## Stage 2: Reusable UI Design System (Theme, Typography, Components & Responsive Layouts)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Added color and typography tokens:
+  - `Source-Code/lib/theme/app_colors.dart` (`AppColors` with Navy Blue `#0F2744`, Teal `#0D9488`, White `#FFFFFF`, dark surfaces, and semantic colors).
+  - `Source-Code/lib/theme/app_typography.dart` (`AppTypography.buildTextTheme` for light and dark text hierarchies).
+  - Updated `Source-Code/lib/theme/app_theme.dart` with complete Material Design 3 `AppTheme.light` and `AppTheme.dark` configurations including `iconTheme`, `cardTheme`, `filledButtonTheme`, `outlinedButtonTheme`, and `textButtonTheme`.
+- Created reusable design-system components in `Source-Code/lib/widgets/`:
+  - `cashora_buttons.dart` (`CashoraPrimaryButton`, `CashoraSecondaryButton`)
+  - `cashora_card.dart` (`CashoraCard`)
+  - `cashora_icon_badge.dart` (`CashoraIconBadge`)
+  - `cashora_section_header.dart` (`CashoraSectionHeader`)
+  - `responsive_layout.dart` (`ResponsiveLayout` with 600px/900px column breakpoints)
+- Refactored `home_screen.dart`, `modules_screen.dart`, `checklist_screen.dart`, and `quiz_screen.dart` to use the shared design system.
+- Added `Source-Code/test/design_system_test.dart` covering theme tokens, responsive breakpoints, and reusable widget interactions.
+- Updated `README.md` with theme and component architecture documentation.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`5` tests passed across `design_system_test.dart` and `widget_test.dart`).

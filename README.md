@@ -56,14 +56,30 @@ Cashora follows a modular, layered Flutter architecture separating configuration
 ```mermaid
 flowchart TD
     Main["main.dart<br/>Entry Point"] --> App["app.dart<br/>CashoraApp (ThemeMode + Shell State)"]
-    App --> Theme["theme/app_theme.dart<br/>Material 3 Light & Dark Themes"]
+    App --> Theme["theme/<br/>app_colors, app_typography, app_theme"]
     App --> Routes["routes/app_routes.dart<br/>CashoraTab & AppRoutes"]
     App --> Shell["_CashoraShell<br/>Responsive NavigationBar / NavigationRail"]
-    Shell --> Home["screens/home_screen.dart<br/>Dashboard & Theme Toggle"]
-    Shell --> Modules["screens/modules_screen.dart<br/>ATM Safety Modules + Detail Sheet"]
-    Shell --> Checklist["screens/checklist_screen.dart<br/>Interactive 6-Point Safety Checklist"]
-    Shell --> Quiz["screens/quiz_screen.dart<br/>ATM Safety Quiz & Explanations"]
+    Shell --> Widgets["widgets/<br/>Buttons, Card, IconBadge, SectionHeader, ResponsiveLayout"]
+    Widgets --> Home["screens/home_screen.dart<br/>Dashboard & Theme Toggle"]
+    Widgets --> Modules["screens/modules_screen.dart<br/>ATM Safety Modules + Detail Sheet"]
+    Widgets --> Checklist["screens/checklist_screen.dart<br/>Interactive 6-Point Safety Checklist"]
+    Widgets --> Quiz["screens/quiz_screen.dart<br/>ATM Safety Quiz & Explanations"]
 ```
+
+### UI Design System & Component Architecture
+
+Cashora uses a centralized Material Design 3 design system built around **Navy Blue (`#0F2744`)**, **Teal (`#0D9488`)**, and **White (`#FFFFFF`)** with full Light and Dark theme parity:
+
+| Layer | File | Purpose |
+|---|---|---|
+| **Color Tokens** | `lib/theme/app_colors.dart` | Navy, Teal, White, Slate, Dark Surface, and semantic status colors |
+| **Typography** | `lib/theme/app_typography.dart` | `AppTypography.buildTextTheme` defining `headline*`, `title*`, `body*`, and `label*` scales |
+| **Themes** | `lib/theme/app_theme.dart` | `AppTheme.light` and `AppTheme.dark` configuring `ColorScheme`, `AppBarTheme`, `CardThemeData`, `IconThemeData`, `NavigationBarThemeData`, `FilledButtonThemeData`, `OutlinedButtonThemeData`, and `TextButtonThemeData` |
+| **Buttons** | `lib/widgets/cashora_buttons.dart` | `CashoraPrimaryButton` and `CashoraSecondaryButton` with optional icons and full-width support |
+| **Cards** | `lib/widgets/cashora_card.dart` | `CashoraCard` with unified 18px radius, padding, and optional `InkWell` tap handling |
+| **Icon Badges** | `lib/widgets/cashora_icon_badge.dart` | `CashoraIconBadge` rendering accent-tinted circular icon containers |
+| **Section Headers** | `lib/widgets/cashora_section_header.dart` | `CashoraSectionHeader` for consistent section titles and trailing actions |
+| **Responsive Layout** | `lib/widgets/responsive_layout.dart` | `ResponsiveLayout` constraining content (`maxWidth: 840`) and computing `1` (< 600px), `2` (>= 600px), or `3` (>= 900px) columns |
 
 ### Navigation Flow
 
@@ -147,4 +163,4 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget Tests | `flutter test` | Passed (`2` tests passed) |
+| Widget & Unit Tests | `flutter test` | Passed (`5` tests passed across `widget_test.dart` & `design_system_test.dart`) |
