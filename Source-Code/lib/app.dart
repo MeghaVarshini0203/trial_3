@@ -6,6 +6,7 @@ import 'routes/app_routes.dart';
 import 'screens/bookmarks_screen.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/customer_rights_screen.dart';
+import 'screens/daily_tips_screen.dart';
 import 'screens/emergency_guide_screen.dart';
 import 'screens/fraud_awareness_screen.dart';
 import 'screens/global_search_screen.dart';
@@ -160,6 +161,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => GlobalSearchScreen(progress: _progressController),
+          );
+        }
+        if (settings.name == AppRoutes.dailyTips) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => DailyTipsScreen(progress: _progressController),
           );
         }
         if (settings.name == AppRoutes.solutions) {

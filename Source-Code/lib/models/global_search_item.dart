@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../routes/app_routes.dart';
 import 'atm_solution.dart';
 import 'customer_right.dart';
+import 'daily_safety_tip.dart';
 import 'fraud_threat.dart';
 import 'safety_module.dart';
 
@@ -98,14 +99,14 @@ abstract final class GlobalSearchIndex {
           keywords: '${s.urgency} ${s.timelineHint} ${s.steps.join(' ')}',
           route: AppRoutes.solutions,
         ),
-      for (var i = 0; i < safetyTips.length; i++)
+      for (final tip in DailySafetyTip.catalog)
         GlobalSearchItem(
-          id: 'tip_$i',
+          id: tip.id,
           type: SearchSourceType.safetyTip,
-          title: 'ATM Safety Tip #${i + 1}',
-          subtitle: safetyTips[i],
-          keywords: safetyTips[i],
-          route: AppRoutes.home,
+          title: tip.title,
+          subtitle: tip.tip,
+          keywords: '${tip.category} ${tip.tip}',
+          route: AppRoutes.dailyTips,
         ),
     ];
   }
