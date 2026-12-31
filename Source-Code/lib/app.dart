@@ -5,6 +5,7 @@ import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/customer_rights_screen.dart';
+import 'screens/emergency_guide_screen.dart';
 import 'screens/fraud_awareness_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/modules_screen.dart';
@@ -149,6 +150,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const SolutionsScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.emergency) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const EmergencyGuideScreen(),
           );
         }
         final tabIndex = switch (settings.name) {

@@ -191,6 +191,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         Navigator.of(context).pushNamed(AppRoutes.solutions),
                   ),
                   CashoraSecondaryButton(
+                    label: 'Emergency Guide',
+                    icon: Icons.emergency_outlined,
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed(AppRoutes.emergency),
+                  ),
+                  CashoraSecondaryButton(
                     label: 'Take Safety Quiz',
                     icon: Icons.quiz_outlined,
                     onPressed: () => widget.onNavigateTab(CashoraTab.quiz),
