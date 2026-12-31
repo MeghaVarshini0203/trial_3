@@ -60,8 +60,9 @@ flowchart TD
     App --> Routes["routes/app_routes.dart<br/>CashoraTab & AppRoutes"]
     App --> Splash["screens/splash_screen.dart<br/>Animated Splash + CashoraLogo"]
     Splash -- "First Launch" --> Onboarding["screens/onboarding_screen.dart<br/>3-Page Onboarding + SharedPreferences"]
-    Onboarding -- "Skip / Get Started" --> Shell
-    Splash -- "Returning User" --> Shell["_CashoraShell<br/>Responsive NavigationBar / NavigationRail"]
+    Onboarding -- "Skip / Get Started" --> Auth["screens/auth_screen.dart<br/>Login / Register Gate"]
+    Splash -- "Returning User" --> Auth
+    Auth -- "Signed In" --> Shell["_CashoraShell<br/>Responsive NavigationBar / NavigationRail"]
     Shell --> Widgets["widgets/<br/>Buttons, Card, IconBadge, SectionHeader, ResponsiveLayout"]
     Widgets --> Home["screens/home_screen.dart<br/>Dashboard & Theme Toggle"]
     Widgets --> Modules["screens/modules_screen.dart<br/>ATM Safety Modules + Detail Sheet"]
@@ -189,7 +190,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`40` tests passed across all 26 test files including `auth_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`41` tests passed across all 26 test files including auth entry-gate test) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
 | Android Release APK | `flutter build apk --release` | Passed (`apk/Cashora.apk` — `51.4 MB` / `53,885,705` bytes) |
 

@@ -555,3 +555,18 @@
 - Ran `flutter test`: Passed (`40` tests passed across all 26 test files).
 - Built release APK: `flutter build apk --release` -> `Source-Code/build/app/outputs/flutter-apk/app-release.apk` (`51.4 MB`).
 - Copied release artifact to `apk/Cashora.apk` (`53,885,705` bytes).
+
+---
+
+## Stage 30: Auth Entry Gate & Updated Release APK
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Updated `Source-Code/lib/app.dart` (`CashoraApp` with `requireAuth = true`) so `AuthScreen` gates entry to the application right after `SplashScreen` / `OnboardingScreen`, automatically transitioning to `_CashoraShell` upon login/registration and returning to `AuthScreen` on logout.
+- Added entry-gate widget test in `Source-Code/test/auth_test.dart` and updated existing shell tests to pass `requireAuth: false` where testing post-auth screens directly.
+- Rebuilt `flutter build apk --release` and updated `apk/Cashora.apk` (`51.4 MB`).
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`41` tests passed across all test suites).
+- `flutter build apk --release`: Passed (`apk/Cashora.apk`).
