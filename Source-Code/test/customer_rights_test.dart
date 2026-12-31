@@ -15,7 +15,9 @@ void main() {
   testWidgets(
     'CustomerRightsScreen opens from Dashboard and displays RBI references & dates',
     (tester) async {
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(

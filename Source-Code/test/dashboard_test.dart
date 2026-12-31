@@ -14,7 +14,9 @@ void main() {
   testWidgets(
     'Dashboard search bar filters topics and clears results',
     (tester) async {
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Your Safety Progress'), findsOneWidget);
@@ -40,7 +42,9 @@ void main() {
   testWidgets(
     'Dashboard Next Tip cycles tips and category tap filters Modules',
     (tester) async {
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(

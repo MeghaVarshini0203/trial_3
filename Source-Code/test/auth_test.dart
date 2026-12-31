@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:cashora/app.dart';
 import 'package:cashora/models/auth_user.dart';
 import 'package:cashora/screens/auth_screen.dart';
 import 'package:cashora/services/auth_service.dart';
@@ -108,6 +109,42 @@ void main() {
       expect(find.text('Google Learner'), findsOneWidget);
       expect(find.text('Email Verified'), findsOneWidget);
       expect(find.text('Sign Out'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'CashoraApp gates entry with AuthScreen until user registers/signs in',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'cashora_onboarding_completed': true,
+      });
+
+      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpAndSettle();
+
+      // Entry gate shows Login / Register screen first
+      expect(find.text('Account & Session'), findsOneWidget);
+      expect(find.text('Stay Safe at Every ATM'), findsNothing);
+
+      // Register a new user
+      await tester.tap(find.text('Register'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField).at(0), 'Megha');
+      await tester.enterText(
+        find.byType(TextFormField).at(1),
+        'megha.entry@example.com',
+      );
+      await tester.enterText(
+        find.byType(TextFormField).at(2),
+        'CashoraSafe2026',
+      );
+      await tester.ensureVisible(find.text('Create Account'));
+      await tester.tap(find.text('Create Account'));
+      await tester.pumpAndSettle();
+
+      // Automatically transitions into Home dashboard after sign-in
+      expect(find.text('Stay Safe at Every ATM'), findsOneWidget);
     },
   );
 }

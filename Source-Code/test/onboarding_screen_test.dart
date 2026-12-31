@@ -11,7 +11,9 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       const service = OnboardingService();
 
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       // Page 1: ATM Safety
@@ -49,7 +51,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     const service = OnboardingService();
 
-    await tester.pumpWidget(const CashoraApp(showSplash: false));
+    await tester.pumpWidget(
+      const CashoraApp(showSplash: false, requireAuth: false),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('ATM Safety Essentials'), findsOneWidget);

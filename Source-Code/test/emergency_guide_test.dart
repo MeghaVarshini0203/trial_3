@@ -15,7 +15,9 @@ void main() {
   testWidgets(
     'EmergencyGuideScreen opens from Dashboard, enforces zero-credential rule, and shows Indian channels',
     (tester) async {
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(

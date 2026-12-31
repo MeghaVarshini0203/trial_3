@@ -17,6 +17,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         const CashoraApp(
+          requireAuth: false,
           splashDuration: Duration(milliseconds: 500),
         ),
       );

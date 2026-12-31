@@ -58,7 +58,9 @@ void main() {
   testWidgets(
     'Bookmarking Daily Safety Tip displays in Saved Bookmarks and supports removal',
     (tester) async {
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(

@@ -22,7 +22,7 @@ void main() {
       await tester.pumpWidget(
         const MediaQuery(
           data: MediaQueryData(textScaler: TextScaler.linear(1.35)),
-          child: CashoraApp(showSplash: false),
+          child: CashoraApp(showSplash: false, requireAuth: false),
         ),
       );
       await tester.pumpAndSettle();
@@ -41,7 +41,9 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       expect(find.byType(NavigationRail), findsOneWidget);

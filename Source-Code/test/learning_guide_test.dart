@@ -18,7 +18,9 @@ void main() {
     (tester) async {
       const service = LearningGuideService();
 
-      await tester.pumpWidget(const CashoraApp(showSplash: false));
+      await tester.pumpWidget(
+        const CashoraApp(showSplash: false, requireAuth: false),
+      );
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(

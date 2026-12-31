@@ -35,12 +35,14 @@ class CashoraApp extends StatefulWidget {
   const CashoraApp({
     super.key,
     this.showSplash = true,
+    this.requireAuth = true,
     this.splashDuration = AppConstants.splashDuration,
     this.onboardingService = const OnboardingService(),
     this.storageService = const LocalStorageService(),
   });
 
   final bool showSplash;
+  final bool requireAuth;
   final Duration splashDuration;
   final OnboardingService onboardingService;
   final LocalStorageService storageService;
@@ -149,46 +151,54 @@ class _CashoraAppState extends State<CashoraApp> {
       QuizScreen(progress: _progressController),
     ];
 
-    final Widget activeScreen;
-    if (_showingSplash || !_onboardingChecked) {
-      activeScreen = SplashScreen(
-        key: const ValueKey('cashora-splash'),
-        duration: widget.splashDuration,
-        onFinished: _completeSplash,
-      );
-    } else if (!_onboardingCompleted) {
-      activeScreen = OnboardingScreen(
-        key: const ValueKey('cashora-onboarding'),
-        onComplete: _completeOnboarding,
-      );
-    } else {
-      activeScreen = _CashoraShell(
-        key: const ValueKey('cashora-shell'),
-        selectedIndex: _selectedIndex,
-        onSelectIndex: (index) => setState(() => _selectedIndex = index),
-        destinations: destinations,
-      );
-    }
+    return ListenableBuilder(
+      listenable: _authService,
+      builder: (context, _) {
+        final Widget activeScreen;
+        if (_showingSplash || !_onboardingChecked) {
+          activeScreen = SplashScreen(
+            key: const ValueKey('cashora-splash'),
+            duration: widget.splashDuration,
+            onFinished: _completeSplash,
+          );
+        } else if (!_onboardingCompleted) {
+          activeScreen = OnboardingScreen(
+            key: const ValueKey('cashora-onboarding'),
+            onComplete: _completeOnboarding,
+          );
+        } else if (widget.requireAuth && !_authService.isSignedIn) {
+          activeScreen = AuthScreen(
+            key: const ValueKey('cashora-auth'),
+            authService: _authService,
+          );
+        } else {
+          activeScreen = _CashoraShell(
+            key: const ValueKey('cashora-shell'),
+            selectedIndex: _selectedIndex,
+            onSelectIndex: (index) => setState(() => _selectedIndex = index),
+            destinations: destinations,
+          );
+        }
 
-    return MaterialApp(
-      title: AppConstants.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: _themeMode,
-      builder: (context, child) {
-        final media = MediaQuery.of(context);
-        final effectiveScale =
-            (media.textScaler.scale(1.0) * _textScale).clamp(0.85, 1.45);
-        return MediaQuery(
-          data: media.copyWith(textScaler: TextScaler.linear(effectiveScale)),
-          child: child ?? const SizedBox.shrink(),
-        );
-      },
-      home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 350),
-        child: activeScreen,
-      ),
+        return MaterialApp(
+          title: AppConstants.appName,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: _themeMode,
+          builder: (context, child) {
+            final media = MediaQuery.of(context);
+            final effectiveScale =
+                (media.textScaler.scale(1.0) * _textScale).clamp(0.85, 1.45);
+            return MediaQuery(
+              data: media.copyWith(textScaler: TextScaler.linear(effectiveScale)),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+          home: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 350),
+            child: activeScreen,
+          ),
       onGenerateRoute: (settings) {
         if (settings.name == AppRoutes.rights) {
           return MaterialPageRoute<void>(
@@ -308,6 +318,8 @@ class _CashoraAppState extends State<CashoraApp> {
             destinations: destinations,
           ),
         );
+      },
+    );
       },
     );
   }
