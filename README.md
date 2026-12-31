@@ -99,6 +99,7 @@ flowchart LR
     Home -- "Customer Rights (RBI)" --> Rights["Customer Rights (/rights)"]
     Home -- "ATM Issue Solutions" --> Solutions["Solutions (/solutions)"]
     Home -- "Emergency Guide" --> Emergency["Emergency Guide (/emergency)"]
+    Home -- "Illustrated Guide" --> Guide["Illustrated Learning Guide (/learning-guide)<br/>Before -> During -> After (Completed)"]
     Solutions -- "Select Issue" --> Steps["_SolutionStepsPage<br/>Step-by-Step Progress + RBI Rights Link"]
     Home -- "Pre-Visit Checklist / Progress Chip" --> Checklist["Checklist (/checklist)"]
     Home -- "Take Quiz / Progress Chip" --> Quiz["Quiz (/quiz)"]
@@ -173,7 +174,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`15` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, `fraud_awareness_test.dart`, `customer_rights_test.dart`, `solutions_screen_test.dart`, & `emergency_guide_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`16` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, `fraud_awareness_test.dart`, `customer_rights_test.dart`, `solutions_screen_test.dart`, `emergency_guide_test.dart`, & `learning_guide_test.dart`) |
 
 ---
 

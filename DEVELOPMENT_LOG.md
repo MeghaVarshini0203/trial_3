@@ -211,3 +211,26 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`15` tests passed across all test suites).
+
+---
+
+## Stage 11: Illustrated Learning Guide (Before, During & After ATM Use)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/learning_stage.dart` (`LearningStage`) covering 3 illustrated stages:
+  1. **Before ATM Use** (`Before You Approach the ATM`)
+  2. **During ATM Use** (`While Using the ATM`)
+  3. **After ATM Use** (`After Completing Your Transaction`)
+- Created `Source-Code/lib/services/learning_guide_service.dart` (`LearningGuideService`) using `SharedPreferences` (`cashora_learning_guide_completed`) to persist completion status locally.
+- Created `Source-Code/lib/screens/learning_guide_screen.dart` (`LearningGuideScreen`) featuring:
+  - Illustrated Navy/Teal stage banner cards (`_StageIllustration`)
+  - Top `LinearProgressIndicator` (`1 / 3` to `3 / 3`) and bottom animated dot indicators
+  - Working `Previous`, `Next`, and `Complete Guide` navigation buttons
+  - Live `In Progress` / `Completed` status chip in the AppBar
+- Registered `AppRoutes.learningGuide` in `app_routes.dart` & `app.dart`, and added `Illustrated Guide` quick action in `home_screen.dart`.
+- Added `Source-Code/test/learning_guide_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`16` tests passed across all test suites).
