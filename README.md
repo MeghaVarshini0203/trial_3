@@ -92,6 +92,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Local Storage Architecture** | `lib/services/local_storage_service.dart`, `lib/services/bookmark_service.dart`, `lib/services/onboarding_service.dart`, `lib/services/learning_guide_service.dart` | Persistent `SharedPreferences` storage for onboarding, bookmarks (`cashora_bookmarks_v1`), learning guide, completed lessons (`cashora_completed_lessons_v1`), checklist (`cashora_checklist_items_v1`), quiz results (`cashora_quiz_answers_v1`, `cashora_quiz_score_v1`), and theme setting (`cashora_theme_mode_v1`) |
 | **Profile & Settings** | `lib/screens/settings_screen.dart` | Learning statistics & achievements summary, `System`/`Light`/`Dark` theme selector, global text-size scaling (`0.9x`–`1.3x`), notification preferences, and reset-progress confirmation |
 | **Local Notifications** | `lib/services/notification_service.dart`, `android/app/src/main/AndroidManifest.xml`, `android/app/build.gradle.kts` | Optional local learning reminders & daily ATM safety notifications via `flutter_local_notifications` (`POST_NOTIFICATIONS`, core library desugaring, reminder time picker) |
+| **Reference Library** | `lib/models/reference_resource.dart`, `lib/screens/reference_library_screen.dart` | Curated ATM safety info, RBI customer rights, official banking links (`.rbi.org.in`, `.gov.in`, `.org.in`), emergency reporting links, and copyable helplines (`1930`, `14448`, `112`) with safe external-resource handling |
 | **Splash & Branding** | `lib/screens/splash_screen.dart`, `lib/widgets/cashora_logo.dart`, `assets/icon.png` | Animated ATM safety shield splash screen with tagline `"Your safety, our priority."`, auto-navigation, and generated Android launcher icons (`flutter_launcher_icons`) |
 | **Onboarding** | `lib/screens/onboarding_screen.dart`, `lib/services/onboarding_service.dart` | 3-page onboarding flow (ATM Safety, Fraud Prevention, Customer Rights) with `Next`, `Skip`, `Get Started`, page indicators, and `SharedPreferences` completion persistence |
 
@@ -184,7 +185,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`27` tests passed across all 20 test files including `notification_service_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`28` tests passed across all 21 test files including `reference_library_test.dart`) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
 
 ---

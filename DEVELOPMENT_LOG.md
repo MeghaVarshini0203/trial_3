@@ -409,3 +409,23 @@
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`27` tests passed across all test suites).
 - `flutter build apk --debug`: Passed (`Built build\app\outputs\flutter-apk\app-debug.apk`).
+
+---
+
+## Stage 21: Reference Library & External-Resource Handling
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/reference_resource.dart` (`ReferenceCategory`, `ReferenceResource`) with 10 curated entries across:
+  - **ATM Safety Info**
+  - **Customer Rights** (`RBI/2019-20/67`, `RBI/2017-18/15`)
+  - **Official Banking** (`https://www.rbi.org.in`, `https://www.npci.org.in`)
+  - **Emergency Reporting** (`https://cms.rbi.org.in`, `https://cybercrime.gov.in`)
+  - **Useful Contacts** (`1930`, `14448`, `112`)
+- Created `Source-Code/lib/screens/reference_library_screen.dart` (`ReferenceLibraryScreen`) with category filter chips, selectable URLs/contacts, copy-to-clipboard buttons, and an **External Resource Safety** banner explaining domain verification (`.rbi.org.in`, `.gov.in`, `.org.in`) without embedded webviews or credential prompts.
+- Registered `AppRoutes.references` in `app_routes.dart` & `app.dart`, and added `Reference Library` quick action in `home_screen.dart`.
+- Added `Source-Code/test/reference_library_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`28` tests passed across all test suites).
