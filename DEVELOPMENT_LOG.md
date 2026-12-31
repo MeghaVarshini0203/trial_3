@@ -253,3 +253,22 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`17` tests passed across all test suites).
+
+---
+
+## Stage 13: Quiz Results, Answer Review, Retry & Downloadable Certificate
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/services/certificate_service.dart` (`CertificateService`) generating a downloadable Navy Blue, Teal, and White vector SVG completion certificate (`cashora_certificate_<level>.svg`) with learner display name, difficulty level, score, percentage, and issue date.
+- Created `Source-Code/lib/screens/quiz_results_screen.dart` (`QuizResultsScreen`) featuring:
+  - Score & percentage summary with `Correct` / `Incorrect` chips
+  - Live certificate preview card, optional display-name input, and `Download Certificate (SVG)` action
+  - Full **Answer Review** listing user answer, correct answer, and explanation per question
+  - `Retry Quiz` action that resets answers and returns to `QuizScreen`
+- Updated `Source-Code/lib/screens/quiz_screen.dart` with `View Results & Certificate` navigation once all questions in the selected difficulty are answered.
+- Added `Source-Code/test/quiz_results_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`18` tests passed across all test suites).
