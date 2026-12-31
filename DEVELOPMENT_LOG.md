@@ -331,3 +331,21 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`22` tests passed across all test suites).
+
+---
+
+## Stage 17: Learning Progress Tracking & Progress Dashboard
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/achievement.dart` (`Achievement.evaluate(...)`) evaluating 5 unlockable milestones (`Safety Starter`, `ATM Safety Scholar`, `Pre-Visit Pro`, `Fraud Defender`, `Prepared Saver`).
+- Created `Source-Code/lib/screens/progress_dashboard_screen.dart` (`ProgressDashboardScreen`) displaying:
+  - Overall readiness percentage and progress bar
+  - Learning statistics grid (Completed Lessons, Quiz Score & Accuracy, Safety Checklist, Saved Bookmarks)
+  - Achievements list with unlocked/locked status
+- Registered `AppRoutes.progress` in `app_routes.dart` & `app.dart`, and added `Progress Dashboard` quick action in `home_screen.dart`.
+- Added `Source-Code/test/progress_dashboard_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`23` tests passed across all test suites).

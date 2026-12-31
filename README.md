@@ -88,6 +88,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Bookmarks** | `lib/models/bookmark_item.dart`, `lib/services/bookmark_service.dart`, `lib/screens/bookmarks_screen.dart` | Local `SharedPreferences` bookmarks for Lessons, Daily Safety Tips, and RBI Customer Rights with category filters and removal |
 | **Global Search** | `lib/models/global_search_item.dart`, `lib/screens/global_search_screen.dart` | Unified search across Lessons, Fraud Types, Customer Rights, ATM Solutions, and Safety Tips with suggestions, badged results, and empty-state recovery |
 | **Daily Safety Tips** | `lib/models/daily_safety_tip.dart`, `lib/screens/daily_tips_screen.dart` | Categorized daily & previous ATM safety tips with Navy/Teal featured card, bookmark toggles, and clipboard sharing |
+| **Progress Dashboard** | `lib/models/achievement.dart`, `lib/screens/progress_dashboard_screen.dart` | Overall readiness percentage, completed lessons, quiz score/accuracy, checklist stats, and unlockable achievements |
 | **Splash & Branding** | `lib/screens/splash_screen.dart`, `lib/widgets/cashora_logo.dart`, `assets/icon.png` | Animated ATM safety shield splash screen with tagline `"Your safety, our priority."`, auto-navigation, and generated Android launcher icons (`flutter_launcher_icons`) |
 | **Onboarding** | `lib/screens/onboarding_screen.dart`, `lib/services/onboarding_service.dart` | 3-page onboarding flow (ATM Safety, Fraud Prevention, Customer Rights) with `Next`, `Skip`, `Get Started`, page indicators, and `SharedPreferences` completion persistence |
 
@@ -180,7 +181,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`22` tests passed across all 16 test files including `daily_tips_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`23` tests passed across all 17 test files including `progress_dashboard_test.dart`) |
 
 ---
 
