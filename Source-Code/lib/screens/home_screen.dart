@@ -174,6 +174,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         widget.onNavigateTab(CashoraTab.checklist),
                   ),
                   CashoraSecondaryButton(
+                    label: 'Fraud Awareness',
+                    icon: Icons.gpp_maybe_outlined,
+                    onPressed: () => widget.onNavigateTab(CashoraTab.fraud),
+                  ),
+                  CashoraSecondaryButton(
                     label: 'Take Safety Quiz',
                     icon: Icons.quiz_outlined,
                     onPressed: () => widget.onNavigateTab(CashoraTab.quiz),

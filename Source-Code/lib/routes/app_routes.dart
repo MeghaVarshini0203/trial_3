@@ -14,6 +14,12 @@ enum CashoraTab {
     icon: Icons.shield_outlined,
     selectedIcon: Icons.shield,
   ),
+  fraud(
+    route: '/fraud',
+    label: 'Fraud',
+    icon: Icons.gpp_maybe_outlined,
+    selectedIcon: Icons.gpp_maybe,
+  ),
   checklist(
     route: '/checklist',
     label: 'Checklist',
@@ -47,6 +53,7 @@ abstract final class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String home = '/home';
   static const String modules = '/modules';
+  static const String fraud = '/fraud';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
 }

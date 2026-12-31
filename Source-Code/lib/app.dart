@@ -4,6 +4,7 @@ import 'providers/cashora_progress_controller.dart';
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
 import 'screens/checklist_screen.dart';
+import 'screens/fraud_awareness_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -99,6 +100,7 @@ class _CashoraAppState extends State<CashoraApp> {
         progress: _progressController,
       ),
       ModulesScreen(progress: _progressController),
+      const FraudAwarenessScreen(),
       ChecklistScreen(progress: _progressController),
       QuizScreen(progress: _progressController),
     ];
@@ -137,6 +139,7 @@ class _CashoraAppState extends State<CashoraApp> {
       onGenerateRoute: (settings) {
         final tabIndex = switch (settings.name) {
           AppRoutes.modules => CashoraTab.modules.index,
+          AppRoutes.fraud => CashoraTab.fraud.index,
           AppRoutes.checklist => CashoraTab.checklist.index,
           AppRoutes.quiz => CashoraTab.quiz.index,
           _ => CashoraTab.home.index,
