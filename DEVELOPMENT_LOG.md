@@ -106,3 +106,25 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`10` tests passed across `dashboard_test.dart`, `design_system_test.dart`, `onboarding_screen_test.dart`, `splash_screen_test.dart`, and `widget_test.dart`).
+
+---
+
+## Stage 6: Detailed ATM Safety Modules (Explanations, Examples & Actionable Steps)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Expanded `Source-Code/lib/models/safety_module.dart` with `explanation` and `example` fields across 7 modules covering:
+  - **ATM Safety Fundamentals** (`ATM Fundamentals`)
+  - **Preparation Before Visiting an ATM** (`Pre-Visit Prep`)
+  - **Safe Surroundings & Timing** (`Personal Safety`)
+  - **PIN Privacy & Shoulder Surfing** (`PIN Protection`)
+  - **Inspecting the ATM & Card Reader** (`Hardware Safety` — card protection & skimmer detection)
+  - **Safe Transactions & Completion** (`Safe Transactions`)
+  - **Card Retention & Failed Dispense** (`Emergency Response`)
+- Updated `Source-Code/lib/providers/cashora_progress_controller.dart` so `totalModules` dynamically tracks `SafetyModule.catalog.length`.
+- Updated `Source-Code/lib/screens/modules_screen.dart` to render scrollable **Explanation**, **Real-World Example**, and **Actionable Steps** sections in the module detail sheet.
+- Added `Source-Code/test/modules_screen_test.dart`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`11` tests passed across all test suites).

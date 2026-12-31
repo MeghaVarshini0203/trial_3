@@ -168,4 +168,4 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`10` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, & `dashboard_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`11` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, & `modules_screen_test.dart`) |
