@@ -186,7 +186,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`31` tests passed across all 22 test files including `support_screens_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`33` tests passed across all 23 test files including `responsive_accessibility_test.dart` at `360x780` `1.35x`, `768x1024`, and `1200x800`) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
 
 ---

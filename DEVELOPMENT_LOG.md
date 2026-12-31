@@ -462,3 +462,23 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`31` tests passed across all test suites).
+
+---
+
+## Stage 24: Accessibility, Contrast, Font Scaling & Multi-Screen-Size Testing
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Strengthened light/dark text contrast tokens in `Source-Code/lib/theme/app_colors.dart` (`slateText: #0F172A`, `slateMuted: #475569`, `darkMuted: #CBD5E1`).
+- Added semantic heading annotation (`Semantics(header: true)`) in `Source-Code/lib/widgets/cashora_section_header.dart` and semantic button labels on category cards in `Source-Code/lib/screens/home_screen.dart`.
+- Combined system/device `TextScaler` with user text-size preference (`clamp(0.85, 1.45)`) in `Source-Code/lib/app.dart`.
+- Fixed compact-screen (`360px` at `1.35x` font scale) overflow in `home_screen.dart` AppBar title and progress header using `Flexible`/`Expanded` with `TextOverflow.ellipsis`.
+- Added `Source-Code/test/responsive_accessibility_test.dart` verifying zero-overflow layouts across:
+  - Compact phone (`360x780` with `1.35x` text scale & `NavigationBar`)
+  - Tablet (`768x1024` with `NavigationRail`)
+  - Desktop/Landscape (`1200x800` with `NavigationRail`)
+- Updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`33` tests passed across all test suites).
