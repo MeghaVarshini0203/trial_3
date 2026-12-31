@@ -59,6 +59,7 @@ abstract final class AppRoutes {
   static const String emergency = '/emergency';
   static const String learningGuide = '/learning-guide';
   static const String bookmarks = '/bookmarks';
+  static const String search = '/search';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
 }

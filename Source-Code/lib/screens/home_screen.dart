@@ -89,6 +89,12 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: 'Global Search',
+            onPressed: () =>
+                Navigator.of(context).pushNamed(AppRoutes.search),
+            icon: const Icon(Icons.search),
+          ),
+          IconButton(
             tooltip: 'Saved Bookmarks',
             onPressed: () =>
                 Navigator.of(context).pushNamed(AppRoutes.bookmarks),
