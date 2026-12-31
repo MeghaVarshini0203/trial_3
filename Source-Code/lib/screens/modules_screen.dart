@@ -1,5 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/cashora_buttons.dart';
+import '../widgets/cashora_card.dart';
+import '../widgets/cashora_icon_badge.dart';
+import '../widgets/responsive_layout.dart';
+
 class _SafetyModule {
   const _SafetyModule({
     required this.title,
@@ -24,7 +29,8 @@ class ModulesScreen extends StatelessWidget {
       title: 'Inspecting the ATM & Card Reader',
       category: 'Hardware Safety',
       icon: Icons.credit_card_outlined,
-      summary: 'Detect skimming overlays and tampered slots before inserting your card.',
+      summary:
+          'Detect skimming overlays and tampered slots before inserting your card.',
       steps: [
         'Gently check if the card slot bezel feels loose, bulky, or misaligned.',
         'Look for mismatched colors, glue residue, or taped edges around the reader.',
@@ -35,7 +41,8 @@ class ModulesScreen extends StatelessWidget {
       title: 'PIN Privacy & Shoulder Surfing',
       category: 'PIN Protection',
       icon: Icons.password_outlined,
-      summary: 'Keep your PIN private from nearby bystanders and pinhole cameras.',
+      summary:
+          'Keep your PIN private from nearby bystanders and pinhole cameras.',
       steps: [
         'Always cup your free hand over the keypad while entering your PIN.',
         'Ask anyone standing too close to step back before starting.',
@@ -46,7 +53,8 @@ class ModulesScreen extends StatelessWidget {
       title: 'Safe Surroundings & Timing',
       category: 'Personal Safety',
       icon: Icons.location_on_outlined,
-      summary: 'Choose secure locations and stay alert before and after withdrawing cash.',
+      summary:
+          'Choose secure locations and stay alert before and after withdrawing cash.',
       steps: [
         'Use ATMs in busy, well-lit areas with working security cameras.',
         'Have your card ready before approaching so you spend less time at the kiosk.',
@@ -57,7 +65,8 @@ class ModulesScreen extends StatelessWidget {
       title: 'Card Retention & Failed Dispense',
       category: 'Emergency Response',
       icon: Icons.support_agent_outlined,
-      summary: 'Know what to do if the ATM keeps your card or does not dispense cash.',
+      summary:
+          'Know what to do if the ATM keeps your card or does not dispense cash.',
       steps: [
         'Never accept help from strangers offering to "fix" or restart the ATM.',
         'Call your bank using the official number on the back of your card or banking app.',
@@ -84,11 +93,7 @@ class ModulesScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    CircleAvatar(
-                      backgroundColor: colors.secondary.withValues(alpha: 0.14),
-                      foregroundColor: colors.secondary,
-                      child: Icon(module.icon),
-                    ),
+                    CashoraIconBadge(icon: module.icon),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -98,15 +103,9 @@ class ModulesScreen extends StatelessWidget {
                             module.category,
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: colors.secondary,
-                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                          Text(
-                            module.title,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+                          Text(module.title, style: theme.textTheme.titleMedium),
                         ],
                       ),
                     ),
@@ -141,12 +140,10 @@ class ModulesScreen extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(height: 8),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Got it'),
-                  ),
+                CashoraPrimaryButton(
+                  label: 'Got it',
+                  expand: true,
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             ),
@@ -163,43 +160,40 @@ class ModulesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Safety Modules')),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: ListView.separated(
+      body: ResponsiveLayout(
+        builder: (context, _) {
+          return ListView.separated(
             padding: const EdgeInsets.all(20),
             itemCount: _modules.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final module = _modules[index];
-              return Card(
+              return CashoraCard(
+                padding: EdgeInsets.zero,
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 10,
                   ),
-                  leading: CircleAvatar(
-                    backgroundColor: colors.secondary.withValues(alpha: 0.14),
-                    foregroundColor: colors.secondary,
-                    child: Icon(module.icon),
-                  ),
-                  title: Text(
-                    module.title,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  leading: CashoraIconBadge(icon: module.icon),
+                  title: Text(module.title, style: theme.textTheme.titleSmall),
                   subtitle: Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Text(module.summary),
+                    child: Text(
+                      module.summary,
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: Icon(
+                    Icons.chevron_right,
+                    color: colors.onSurfaceVariant,
+                  ),
                   onTap: () => _showModuleDetail(context, module),
                 ),
               );
             },
-          ),
-        ),
+          );
+        },
       ),
     );
   }

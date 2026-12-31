@@ -1,5 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+import '../widgets/cashora_card.dart';
+import '../widgets/responsive_layout.dart';
+
 class ChecklistScreen extends StatefulWidget {
   const ChecklistScreen({super.key});
 
@@ -34,63 +38,57 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
               onPressed: () => setState(_checked.clear),
               child: const Text(
                 'Reset',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: AppColors.white),
               ),
             ),
         ],
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: ListView(
+      body: ResponsiveLayout(
+        builder: (context, _) {
+          return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Pre-Transaction Readiness',
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            '${_checked.length} / ${_items.length}',
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              color: colors.secondary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(999),
-                        child: LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 8,
-                          color: colors.secondary,
+              CashoraCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Pre-Transaction Readiness',
+                          style: theme.textTheme.titleSmall,
                         ),
+                        Text(
+                          '${_checked.length} / ${_items.length}',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: colors.secondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 8,
+                        color: colors.secondary,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 12),
               for (var i = 0; i < _items.length; i++)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: Card(
+                  child: CashoraCard(
+                    padding: EdgeInsets.zero,
                     child: CheckboxListTile(
                       value: _checked.contains(i),
                       activeColor: colors.secondary,
-                      title: Text(_items[i]),
+                      title: Text(_items[i], style: theme.textTheme.bodyMedium),
                       onChanged: (value) {
                         setState(() {
                           if (value ?? false) {
@@ -104,8 +102,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                   ),
                 ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }

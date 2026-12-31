@@ -1,5 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_colors.dart';
+import '../widgets/cashora_buttons.dart';
+import '../widgets/cashora_card.dart';
+import '../widgets/responsive_layout.dart';
+
 class _QuizQuestion {
   const _QuizQuestion({
     required this.question,
@@ -85,36 +90,30 @@ class _QuizScreenState extends State<QuizScreen> {
               onPressed: () => setState(_selectedAnswers.clear),
               child: const Text(
                 'Retake',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: AppColors.white),
               ),
             ),
         ],
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 840),
-          child: ListView(
+      body: ResponsiveLayout(
+        builder: (context, _) {
+          return ListView(
             padding: const EdgeInsets.all(20),
             children: [
               if (allAnswered)
-                Card(
+                CashoraCard(
                   color: colors.secondary.withValues(alpha: 0.12),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        Icon(Icons.verified_outlined, color: colors.secondary),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            'Score: $_score / ${_questions.length} correct',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.verified_outlined, color: colors.secondary),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Score: $_score / ${_questions.length} correct',
+                          style: theme.textTheme.titleMedium,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               if (allAnswered) const SizedBox(height: 12),
@@ -124,8 +123,8 @@ class _QuizScreenState extends State<QuizScreen> {
                   child: _buildQuestionCard(context, qIndex, _questions[qIndex]),
                 ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -139,75 +138,73 @@ class _QuizScreenState extends State<QuizScreen> {
     final colors = theme.colorScheme;
     final selected = _selectedAnswers[qIndex];
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Question ${qIndex + 1}',
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: colors.secondary,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              item.question,
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 10),
-            for (var optIndex = 0; optIndex < item.options.length; optIndex++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      setState(() {
-                        _selectedAnswers[qIndex] = optIndex;
-                      });
-                    },
-                    style: OutlinedButton.styleFrom(
-                      alignment: Alignment.centerLeft,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      backgroundColor: selected == optIndex
-                          ? colors.secondary.withValues(alpha: 0.14)
-                          : null,
-                      side: BorderSide(
-                        color: selected == optIndex
-                            ? colors.secondary
-                            : colors.outlineVariant,
-                      ),
+    return CashoraCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Question ${qIndex + 1}',
+            style: theme.textTheme.labelMedium?.copyWith(color: colors.secondary),
+          ),
+          const SizedBox(height: 4),
+          Text(item.question, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 10),
+          for (var optIndex = 0; optIndex < item.options.length; optIndex++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    setState(() {
+                      _selectedAnswers[qIndex] = optIndex;
+                    });
+                  },
+                  style: OutlinedButton.styleFrom(
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
-                    child: Text(item.options[optIndex]),
-                  ),
-                ),
-              ),
-            if (selected != null)
-              Container(
-                margin: const EdgeInsets.only(top: 4),
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: (selected == item.correctIndex
+                    backgroundColor: selected == optIndex
+                        ? colors.secondary.withValues(alpha: 0.14)
+                        : null,
+                    side: BorderSide(
+                      color: selected == optIndex
                           ? colors.secondary
-                          : colors.error)
-                      .withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  '${selected == item.correctIndex ? "Correct" : "Review"}: ${item.explanation}',
-                  style: theme.textTheme.bodySmall,
+                          : colors.outlineVariant,
+                    ),
+                  ),
+                  child: Text(item.options[optIndex]),
                 ),
               ),
+            ),
+          if (selected != null)
+            Container(
+              margin: const EdgeInsets.only(top: 4),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: (selected == item.correctIndex
+                        ? colors.secondary
+                        : colors.error)
+                    .withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '${selected == item.correctIndex ? "Correct" : "Review"}: ${item.explanation}',
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          if (selected != null && qIndex == _questions.length - 1) ...[
+            const SizedBox(height: 12),
+            CashoraSecondaryButton(
+              label: 'Reset Answers',
+              icon: Icons.refresh,
+              expand: true,
+              onPressed: () => setState(_selectedAnswers.clear),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
