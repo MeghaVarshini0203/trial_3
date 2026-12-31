@@ -4,15 +4,18 @@ import '../models/bookmark_item.dart';
 import '../models/quiz_question.dart';
 import '../models/safety_module.dart';
 import '../services/bookmark_service.dart';
+import '../services/local_storage_service.dart';
 
 /// Shared state controller for Cashora learning progress, checklist, quiz,
-/// module category filtering, and locally persisted bookmarks.
+/// module category filtering, and locally persisted bookmarks/progress.
 class CashoraProgressController extends ChangeNotifier {
   CashoraProgressController({
     this.bookmarkService = const BookmarkService(),
+    this.storageService = const LocalStorageService(),
   });
 
   final BookmarkService bookmarkService;
+  final LocalStorageService storageService;
 
   static int get totalModules => SafetyModule.catalog.length;
   static const int totalChecklistItems = 6;
@@ -43,6 +46,25 @@ class CashoraProgressController extends ChangeNotifier {
         quizAnsweredCount;
     final total = totalModules + totalChecklistItems + totalQuizQuestions;
     return completed / total;
+  }
+
+  Future<void> loadAll() async {
+    await Future.wait([loadBookmarks(), loadProgress()]);
+  }
+
+  Future<void> loadProgress() async {
+    final stored = await storageService.loadProgress();
+    _exploredModuleIds
+      ..clear()
+      ..addAll(stored.completedLessons);
+    _checkedChecklistItems
+      ..clear()
+      ..addAll(stored.checklistItems);
+    _quizAnswers
+      ..clear()
+      ..addAll(stored.quizAnswers);
+    _quizScore = stored.quizScore;
+    notifyListeners();
   }
 
   Future<void> loadBookmarks() async {
@@ -78,6 +100,7 @@ class CashoraProgressController extends ChangeNotifier {
   void markModuleExplored(String moduleId) {
     if (_exploredModuleIds.add(moduleId)) {
       notifyListeners();
+      storageService.saveCompletedLessons(_exploredModuleIds);
     }
   }
 
@@ -87,6 +110,7 @@ class CashoraProgressController extends ChangeNotifier {
         : _checkedChecklistItems.remove(index);
     if (changed) {
       notifyListeners();
+      storageService.saveChecklistItems(_checkedChecklistItems);
     }
   }
 
@@ -94,6 +118,7 @@ class CashoraProgressController extends ChangeNotifier {
     if (_checkedChecklistItems.isNotEmpty) {
       _checkedChecklistItems.clear();
       notifyListeners();
+      storageService.saveChecklistItems(_checkedChecklistItems);
     }
   }
 
@@ -103,6 +128,7 @@ class CashoraProgressController extends ChangeNotifier {
       ..addAll(answers);
     _quizScore = score;
     notifyListeners();
+    storageService.saveQuizResults(_quizAnswers, _quizScore);
   }
 
   void resetQuiz() {
@@ -110,6 +136,7 @@ class CashoraProgressController extends ChangeNotifier {
       _quizAnswers.clear();
       _quizScore = 0;
       notifyListeners();
+      storageService.saveQuizResults(_quizAnswers, _quizScore);
     }
   }
 

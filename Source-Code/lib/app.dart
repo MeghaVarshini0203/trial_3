@@ -18,6 +18,7 @@ import 'screens/progress_dashboard_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/solutions_screen.dart';
 import 'screens/splash_screen.dart';
+import 'services/local_storage_service.dart';
 import 'services/onboarding_service.dart';
 import 'theme/app_theme.dart';
 
@@ -27,11 +28,13 @@ class CashoraApp extends StatefulWidget {
     this.showSplash = true,
     this.splashDuration = AppConstants.splashDuration,
     this.onboardingService = const OnboardingService(),
+    this.storageService = const LocalStorageService(),
   });
 
   final bool showSplash;
   final Duration splashDuration;
   final OnboardingService onboardingService;
+  final LocalStorageService storageService;
 
   @override
   State<CashoraApp> createState() => _CashoraAppState();
@@ -55,15 +58,17 @@ class _CashoraAppState extends State<CashoraApp> {
   @override
   void initState() {
     super.initState();
-    _loadOnboardingStatus();
-    _progressController.loadBookmarks();
+    _loadStartupState();
   }
 
-  Future<void> _loadOnboardingStatus() async {
+  Future<void> _loadStartupState() async {
     final completed = await widget.onboardingService.isCompleted();
+    final savedTheme = await widget.storageService.loadThemeMode();
+    await _progressController.loadAll();
     if (mounted) {
       setState(() {
         _onboardingCompleted = completed;
+        _themeMode = savedTheme;
         _onboardingChecked = true;
       });
     }
@@ -76,10 +81,12 @@ class _CashoraAppState extends State<CashoraApp> {
   }
 
   void _toggleTheme() {
+    final nextMode =
+        _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
     setState(() {
-      _themeMode =
-          _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+      _themeMode = nextMode;
     });
+    widget.storageService.saveThemeMode(nextMode);
   }
 
   void _completeSplash() {
