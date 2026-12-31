@@ -3,13 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'providers/cashora_progress_controller.dart';
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
+import 'screens/about_screen.dart';
 import 'screens/bookmarks_screen.dart';
 import 'screens/checklist_screen.dart';
+import 'screens/contact_screen.dart';
 import 'screens/customer_rights_screen.dart';
 import 'screens/daily_tips_screen.dart';
 import 'screens/emergency_guide_screen.dart';
 import 'screens/fraud_awareness_screen.dart';
 import 'screens/global_search_screen.dart';
+import 'screens/help_faq_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learning_guide_screen.dart';
 import 'screens/modules_screen.dart';
@@ -223,6 +226,24 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const ReferenceLibraryScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.about) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const AboutScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.help) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const HelpFaqScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.contact) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const ContactScreen(),
           );
         }
         if (settings.name == AppRoutes.solutions) {

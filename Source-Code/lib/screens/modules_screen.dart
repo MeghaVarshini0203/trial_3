@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/bookmark_item.dart';
 import '../models/safety_module.dart';
 import '../providers/cashora_progress_controller.dart';
+import '../utils/share_helper.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/cashora_icon_badge.dart';
@@ -118,6 +119,17 @@ class ModulesScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                const SizedBox(height: 8),
+                CashoraSecondaryButton(
+                  label: 'Share Lesson',
+                  icon: Icons.share_outlined,
+                  expand: true,
+                  onPressed: () => ShareHelper.shareText(
+                    context,
+                    title: module.title,
+                    content: '${module.explanation}\n\n${module.example}',
+                  ),
+                ),
                 const SizedBox(height: 8),
                 CashoraPrimaryButton(
                   label: 'Got it',

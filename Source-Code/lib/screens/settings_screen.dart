@@ -327,6 +327,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
+                  const CashoraSectionHeader(title: 'Information & Support'),
+                  const SizedBox(height: 10),
+                  CashoraCard(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.library_books_outlined),
+                          title: const Text('Reference Library'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.references),
+                        ),
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.help_outline),
+                          title: const Text('Help & FAQ'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () =>
+                              Navigator.of(context).pushNamed(AppRoutes.help),
+                        ),
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.contact_support_outlined),
+                          title: const Text('Contact & Support'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.contact),
+                        ),
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.info_outline),
+                          title: const Text('About Cashora'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () =>
+                              Navigator.of(context).pushNamed(AppRoutes.about),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 18),
                   const CashoraSectionHeader(title: 'Data & Progress'),
                   const SizedBox(height: 10),
                   CashoraCard(

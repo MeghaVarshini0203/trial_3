@@ -64,6 +64,9 @@ abstract final class AppRoutes {
   static const String progress = '/progress';
   static const String settings = '/settings';
   static const String references = '/references';
+  static const String about = '/about';
+  static const String help = '/help';
+  static const String contact = '/contact';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
 }

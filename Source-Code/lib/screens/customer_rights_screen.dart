@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/bookmark_item.dart';
 import '../models/customer_right.dart';
 import '../providers/cashora_progress_controller.dart';
+import '../utils/share_helper.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/cashora_icon_badge.dart';
@@ -104,6 +105,18 @@ class CustomerRightsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
+                CashoraSecondaryButton(
+                  label: 'Share Right',
+                  icon: Icons.share_outlined,
+                  expand: true,
+                  onPressed: () => ShareHelper.shareText(
+                    context,
+                    title: right.title,
+                    content:
+                        '${right.details.join('\n')}\n\nSource: ${right.sourceTitle} (${right.referenceDate})',
+                  ),
+                ),
+                const SizedBox(height: 8),
                 CashoraPrimaryButton(
                   label: 'Got it',
                   expand: true,
