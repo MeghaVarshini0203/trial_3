@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/bookmark_item.dart';
 import '../models/customer_right.dart';
+import '../providers/cashora_progress_controller.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/cashora_icon_badge.dart';
@@ -8,7 +10,12 @@ import '../widgets/responsive_layout.dart';
 
 /// Displays Indian banking customer rights backed by verified RBI circulars.
 class CustomerRightsScreen extends StatelessWidget {
-  const CustomerRightsScreen({super.key});
+  const CustomerRightsScreen({
+    super.key,
+    this.progress,
+  });
+
+  final CashoraProgressController? progress;
 
   void _showRightDetail(BuildContext context, CustomerRight right) {
     final theme = Theme.of(context);
@@ -115,50 +122,86 @@ class CustomerRightsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
+    Widget buildList() {
+      return ListView.separated(
+        padding: const EdgeInsets.all(20),
+        itemCount: CustomerRight.catalog.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final right = CustomerRight.catalog[index];
+          final bookmarkId = 'right_${right.id}';
+          final saved = progress?.isBookmarked(bookmarkId) ?? false;
+
+          return CashoraCard(
+            padding: EdgeInsets.zero,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 10,
+              ),
+              leading: CashoraIconBadge(icon: right.icon),
+              title: Text(right.title, style: theme.textTheme.titleSmall),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(right.summary, style: theme.textTheme.bodySmall),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Ref: ${right.referenceDate}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: colors.secondary,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (progress != null)
+                    IconButton(
+                      tooltip: saved ? 'Remove bookmark' : 'Bookmark right',
+                      icon: Icon(
+                        saved ? Icons.bookmark : Icons.bookmark_border,
+                        color:
+                            saved ? colors.secondary : colors.onSurfaceVariant,
+                      ),
+                      onPressed: () {
+                        progress!.toggleBookmark(
+                          BookmarkItem(
+                            id: bookmarkId,
+                            type: BookmarkType.customerRight,
+                            title: right.title,
+                            subtitle: right.category,
+                            detail:
+                                '${right.details.join('\n\n')}\n\n${right.sourceTitle} (${right.referenceDate})',
+                          ),
+                        );
+                      },
+                    ),
+                  Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
+                ],
+              ),
+              onTap: () => _showRightDetail(context, right),
+            ),
+          );
+        },
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Indian Banking Customer Rights')),
       body: ResponsiveLayout(
         builder: (context, _) {
-          return ListView.separated(
-            padding: const EdgeInsets.all(20),
-            itemCount: CustomerRight.catalog.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final right = CustomerRight.catalog[index];
-              return CashoraCard(
-                padding: EdgeInsets.zero,
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  leading: CashoraIconBadge(icon: right.icon),
-                  title: Text(right.title, style: theme.textTheme.titleSmall),
-                  subtitle: Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(right.summary, style: theme.textTheme.bodySmall),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Ref: ${right.referenceDate}',
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: colors.secondary,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  trailing: Icon(
-                    Icons.chevron_right,
-                    color: colors.onSurfaceVariant,
-                  ),
-                  onTap: () => _showRightDetail(context, right),
-                ),
-              );
-            },
+          if (progress == null) {
+            return buildList();
+          }
+          return ListenableBuilder(
+            listenable: progress!,
+            builder: (context, _) => buildList(),
           );
         },
       ),

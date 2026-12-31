@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'providers/cashora_progress_controller.dart';
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
+import 'screens/bookmarks_screen.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/customer_rights_screen.dart';
 import 'screens/emergency_guide_screen.dart';
@@ -52,6 +53,7 @@ class _CashoraAppState extends State<CashoraApp> {
   void initState() {
     super.initState();
     _loadOnboardingStatus();
+    _progressController.loadBookmarks();
   }
 
   Future<void> _loadOnboardingStatus() async {
@@ -144,7 +146,13 @@ class _CashoraAppState extends State<CashoraApp> {
         if (settings.name == AppRoutes.rights) {
           return MaterialPageRoute<void>(
             settings: settings,
-            builder: (_) => const CustomerRightsScreen(),
+            builder: (_) => CustomerRightsScreen(progress: _progressController),
+          );
+        }
+        if (settings.name == AppRoutes.bookmarks) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => BookmarksScreen(progress: _progressController),
           );
         }
         if (settings.name == AppRoutes.solutions) {

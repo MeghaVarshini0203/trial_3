@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/bookmark_item.dart';
 import '../models/safety_module.dart';
 import '../providers/cashora_progress_controller.dart';
 import '../widgets/cashora_buttons.dart';
@@ -211,9 +212,43 @@ class ModulesScreen extends StatelessWidget {
                                 style: theme.textTheme.bodySmall,
                               ),
                             ),
-                            trailing: Icon(
-                              Icons.chevron_right,
-                              color: colors.onSurfaceVariant,
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  tooltip: progress.isBookmarked(
+                                    'lesson_${module.id}',
+                                  )
+                                      ? 'Remove bookmark'
+                                      : 'Bookmark lesson',
+                                  icon: Icon(
+                                    progress.isBookmarked('lesson_${module.id}')
+                                        ? Icons.bookmark
+                                        : Icons.bookmark_border,
+                                    color: progress.isBookmarked(
+                                      'lesson_${module.id}',
+                                    )
+                                        ? colors.secondary
+                                        : colors.onSurfaceVariant,
+                                  ),
+                                  onPressed: () {
+                                    progress.toggleBookmark(
+                                      BookmarkItem(
+                                        id: 'lesson_${module.id}',
+                                        type: BookmarkType.lesson,
+                                        title: module.title,
+                                        subtitle: module.category,
+                                        detail:
+                                            '${module.explanation}\n\n${module.example}',
+                                      ),
+                                    );
+                                  },
+                                ),
+                                Icon(
+                                  Icons.chevron_right,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ],
                             ),
                             onTap: () => _showModuleDetail(context, module),
                           ),

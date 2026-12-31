@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
+import '../models/bookmark_item.dart';
 import '../models/safety_module.dart';
 import '../providers/cashora_progress_controller.dart';
 import '../routes/app_routes.dart';
@@ -87,6 +88,12 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Saved Bookmarks',
+            onPressed: () =>
+                Navigator.of(context).pushNamed(AppRoutes.bookmarks),
+            icon: const Icon(Icons.bookmarks_outlined),
+          ),
           IconButton(
             tooltip: widget.themeMode == ThemeMode.dark
                 ? 'Switch to light mode'
@@ -202,6 +209,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPressed: () => Navigator.of(
                       context,
                     ).pushNamed(AppRoutes.learningGuide),
+                  ),
+                  CashoraSecondaryButton(
+                    label: 'Saved Bookmarks',
+                    icon: Icons.bookmarks_outlined,
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed(AppRoutes.bookmarks),
                   ),
                   CashoraSecondaryButton(
                     label: 'Take Safety Quiz',
@@ -432,34 +445,61 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildDailyTipCard(ThemeData theme, ColorScheme colors) {
-    return CashoraCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    final tip = _dailyTips[_tipIndex];
+    final tipId = 'tip_$_tipIndex';
+
+    return ListenableBuilder(
+      listenable: widget.progress,
+      builder: (context, _) {
+        final saved = widget.progress.isBookmarked(tipId);
+        return CashoraCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const CashoraIconBadge(
-                icon: Icons.lightbulb_outline,
-                size: 38,
-                iconSize: 20,
+              Row(
+                children: [
+                  const CashoraIconBadge(
+                    icon: Icons.lightbulb_outline,
+                    size: 38,
+                    iconSize: 20,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Daily Safety Tip',
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: saved ? 'Remove tip bookmark' : 'Bookmark tip',
+                    onPressed: () {
+                      widget.progress.toggleBookmark(
+                        BookmarkItem(
+                          id: tipId,
+                          type: BookmarkType.safetyTip,
+                          title: 'Daily Safety Tip #${_tipIndex + 1}',
+                          subtitle: 'ATM Safety Tip',
+                          detail: tip,
+                        ),
+                      );
+                    },
+                    icon: Icon(
+                      saved ? Icons.bookmark : Icons.bookmark_border,
+                      color: saved ? colors.secondary : colors.onSurfaceVariant,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _nextTip,
+                    child: const Text('Next Tip'),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  'Daily Safety Tip',
-                  style: theme.textTheme.titleSmall,
-                ),
-              ),
-              TextButton(
-                onPressed: _nextTip,
-                child: const Text('Next Tip'),
-              ),
+              const SizedBox(height: 10),
+              Text(tip, style: theme.textTheme.bodyMedium),
             ],
           ),
-          const SizedBox(height: 10),
-          Text(_dailyTips[_tipIndex], style: theme.textTheme.bodyMedium),
-        ],
-      ),
+        );
+      },
     );
   }
 }

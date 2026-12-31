@@ -1,11 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/bookmark_item.dart';
 import '../models/quiz_question.dart';
 import '../models/safety_module.dart';
+import '../services/bookmark_service.dart';
 
 /// Shared state controller for Cashora learning progress, checklist, quiz,
-/// and module category filtering.
+/// module category filtering, and locally persisted bookmarks.
 class CashoraProgressController extends ChangeNotifier {
+  CashoraProgressController({
+    this.bookmarkService = const BookmarkService(),
+  });
+
+  final BookmarkService bookmarkService;
+
   static int get totalModules => SafetyModule.catalog.length;
   static const int totalChecklistItems = 6;
   static int get totalQuizQuestions => QuizQuestion.catalog.length;
@@ -13,6 +21,7 @@ class CashoraProgressController extends ChangeNotifier {
   final Set<String> _exploredModuleIds = <String>{};
   final Set<int> _checkedChecklistItems = <int>{};
   final Map<int, int> _quizAnswers = <int, int>{};
+  final List<BookmarkItem> _bookmarks = <BookmarkItem>[];
   int _quizScore = 0;
   String _selectedCategory = 'All';
 
@@ -20,6 +29,7 @@ class CashoraProgressController extends ChangeNotifier {
   Set<int> get checkedChecklistItems =>
       Set.unmodifiable(_checkedChecklistItems);
   Map<int, int> get quizAnswers => Map.unmodifiable(_quizAnswers);
+  List<BookmarkItem> get bookmarks => List.unmodifiable(_bookmarks);
   int get quizScore => _quizScore;
   String get selectedCategory => _selectedCategory;
 
@@ -33,6 +43,36 @@ class CashoraProgressController extends ChangeNotifier {
         quizAnsweredCount;
     final total = totalModules + totalChecklistItems + totalQuizQuestions;
     return completed / total;
+  }
+
+  Future<void> loadBookmarks() async {
+    final saved = await bookmarkService.loadBookmarks();
+    _bookmarks
+      ..clear()
+      ..addAll(saved);
+    notifyListeners();
+  }
+
+  bool isBookmarked(String id) => _bookmarks.any((item) => item.id == id);
+
+  Future<void> toggleBookmark(BookmarkItem item) async {
+    final existingIndex = _bookmarks.indexWhere((b) => b.id == item.id);
+    if (existingIndex >= 0) {
+      _bookmarks.removeAt(existingIndex);
+    } else {
+      _bookmarks.insert(0, item);
+    }
+    notifyListeners();
+    await bookmarkService.saveBookmarks(_bookmarks);
+  }
+
+  Future<void> removeBookmark(String id) async {
+    final before = _bookmarks.length;
+    _bookmarks.removeWhere((b) => b.id == id);
+    if (_bookmarks.length != before) {
+      notifyListeners();
+      await bookmarkService.saveBookmarks(_bookmarks);
+    }
   }
 
   void markModuleExplored(String moduleId) {
