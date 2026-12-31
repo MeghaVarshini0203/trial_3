@@ -43,6 +43,7 @@ enum CashoraTab {
 /// Named route constants for Cashora navigation architecture.
 abstract final class AppRoutes {
   static const String root = '/';
+  static const String splash = '/splash';
   static const String home = '/home';
   static const String modules = '/modules';
   static const String checklist = '/checklist';

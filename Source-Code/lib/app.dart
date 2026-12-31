@@ -6,10 +6,18 @@ import 'screens/checklist_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
 class CashoraApp extends StatefulWidget {
-  const CashoraApp({super.key});
+  const CashoraApp({
+    super.key,
+    this.showSplash = true,
+    this.splashDuration = AppConstants.splashDuration,
+  });
+
+  final bool showSplash;
+  final Duration splashDuration;
 
   @override
   State<CashoraApp> createState() => _CashoraAppState();
@@ -18,6 +26,7 @@ class CashoraApp extends StatefulWidget {
 class _CashoraAppState extends State<CashoraApp> {
   ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+  late bool _showingSplash = widget.showSplash;
 
   void _selectTab(CashoraTab tab) {
     setState(() {
@@ -30,6 +39,14 @@ class _CashoraAppState extends State<CashoraApp> {
       _themeMode =
           _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
     });
+  }
+
+  void _completeSplash() {
+    if (_showingSplash) {
+      setState(() {
+        _showingSplash = false;
+      });
+    }
   }
 
   @override
@@ -51,10 +68,21 @@ class _CashoraAppState extends State<CashoraApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: _CashoraShell(
-        selectedIndex: _selectedIndex,
-        onSelectIndex: (index) => setState(() => _selectedIndex = index),
-        destinations: destinations,
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 350),
+        child: _showingSplash
+            ? SplashScreen(
+                key: const ValueKey('cashora-splash'),
+                duration: widget.splashDuration,
+                onFinished: _completeSplash,
+              )
+            : _CashoraShell(
+                key: const ValueKey('cashora-shell'),
+                selectedIndex: _selectedIndex,
+                onSelectIndex: (index) =>
+                    setState(() => _selectedIndex = index),
+                destinations: destinations,
+              ),
       ),
       onGenerateRoute: (settings) {
         final tabIndex = switch (settings.name) {
@@ -78,6 +106,7 @@ class _CashoraAppState extends State<CashoraApp> {
 
 class _CashoraShell extends StatelessWidget {
   const _CashoraShell({
+    super.key,
     required this.selectedIndex,
     required this.onSelectIndex,
     required this.destinations,
