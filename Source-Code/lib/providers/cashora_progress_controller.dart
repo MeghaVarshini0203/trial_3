@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/quiz_question.dart';
 import '../models/safety_module.dart';
 
 /// Shared state controller for Cashora learning progress, checklist, quiz,
@@ -7,7 +8,7 @@ import '../models/safety_module.dart';
 class CashoraProgressController extends ChangeNotifier {
   static int get totalModules => SafetyModule.catalog.length;
   static const int totalChecklistItems = 6;
-  static const int totalQuizQuestions = 3;
+  static int get totalQuizQuestions => QuizQuestion.catalog.length;
 
   final Set<String> _exploredModuleIds = <String>{};
   final Set<int> _checkedChecklistItems = <int>{};

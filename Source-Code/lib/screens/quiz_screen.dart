@@ -1,26 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/quiz_question.dart';
 import '../providers/cashora_progress_controller.dart';
 import '../theme/app_colors.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/responsive_layout.dart';
 
-class _QuizQuestion {
-  const _QuizQuestion({
-    required this.question,
-    required this.options,
-    required this.correctIndex,
-    required this.explanation,
-  });
-
-  final String question;
-  final List<String> options;
-  final int correctIndex;
-  final String explanation;
-}
-
-class QuizScreen extends StatelessWidget {
+class QuizScreen extends StatefulWidget {
   const QuizScreen({
     super.key,
     required this.progress,
@@ -28,52 +15,23 @@ class QuizScreen extends StatelessWidget {
 
   final CashoraProgressController progress;
 
-  static const List<_QuizQuestion> _questions = [
-    _QuizQuestion(
-      question: 'What should you do if the ATM card slot feels loose or bulky?',
-      options: [
-        'Push the card in harder',
-        'Cancel and use another trusted ATM',
-        'Ask a stranger nearby to check it',
-      ],
-      correctIndex: 1,
-      explanation:
-          'A loose or bulky bezel can indicate a card skimmer. Walk away and report it to the bank.',
-    ),
-    _QuizQuestion(
-      question: 'What is the safest way to enter your PIN at an ATM?',
-      options: [
-        'Cover the keypad with your free hand',
-        'Say the digits softly to remember them',
-        'Enter it quickly without looking',
-      ],
-      correctIndex: 0,
-      explanation:
-          'Shielding the keypad blocks both shoulder surfers and hidden pinhole cameras.',
-    ),
-    _QuizQuestion(
-      question: 'If an ATM retains your card, what should you do first?',
-      options: [
-        'Leave the kiosk and wait until tomorrow',
-        'Accept help from a stranger offering a phone',
-        'Contact your bank via the official app or helpline to block the card',
-      ],
-      correctIndex: 2,
-      explanation:
-          'Immediately freeze or block your card using your bank’s official app or verified helpline.',
-    ),
-  ];
+  @override
+  State<QuizScreen> createState() => _QuizScreenState();
+}
 
-  void _selectAnswer(int qIndex, int optIndex) {
-    final updated = Map<int, int>.from(progress.quizAnswers)
-      ..[qIndex] = optIndex;
+class _QuizScreenState extends State<QuizScreen> {
+  QuizDifficulty _selectedDifficulty = QuizDifficulty.beginner;
+
+  void _selectAnswer(int questionId, int optIndex) {
+    final updated = Map<int, int>.from(widget.progress.quizAnswers)
+      ..[questionId] = optIndex;
     var score = 0;
-    for (var i = 0; i < _questions.length; i++) {
-      if (updated[i] == _questions[i].correctIndex) {
+    for (final q in QuizQuestion.catalog) {
+      if (updated[q.id] == q.correctIndex) {
         score++;
       }
     }
-    progress.updateQuizState(updated, score);
+    widget.progress.updateQuizState(updated, score);
   }
 
   @override
@@ -82,10 +40,20 @@ class QuizScreen extends StatelessWidget {
     final colors = theme.colorScheme;
 
     return ListenableBuilder(
-      listenable: progress,
+      listenable: widget.progress,
       builder: (context, _) {
-        final selectedAnswers = progress.quizAnswers;
-        final allAnswered = selectedAnswers.length == _questions.length;
+        final selectedAnswers = widget.progress.quizAnswers;
+        final questions = QuizQuestion.forDifficulty(_selectedDifficulty);
+        final answeredInLevel = questions
+            .where((q) => selectedAnswers.containsKey(q.id))
+            .length;
+        final levelScore = questions
+            .where((q) => selectedAnswers[q.id] == q.correctIndex)
+            .length;
+        final levelCompleted = answeredInLevel == questions.length;
+        final pct = questions.isEmpty
+            ? 0
+            : ((levelScore / questions.length) * 100).round();
 
         return Scaffold(
           appBar: AppBar(
@@ -93,7 +61,7 @@ class QuizScreen extends StatelessWidget {
             actions: [
               if (selectedAnswers.isNotEmpty)
                 TextButton(
-                  onPressed: progress.resetQuiz,
+                  onPressed: widget.progress.resetQuiz,
                   child: const Text(
                     'Retake',
                     style: TextStyle(color: AppColors.white),
@@ -103,39 +71,71 @@ class QuizScreen extends StatelessWidget {
           ),
           body: ResponsiveLayout(
             builder: (context, _) {
-              return ListView(
-                padding: const EdgeInsets.all(20),
+              return Column(
                 children: [
-                  if (allAnswered)
-                    CashoraCard(
-                      color: colors.secondary.withValues(alpha: 0.12),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.verified_outlined,
-                            color: colors.secondary,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              'Score: ${progress.quizScore} / ${_questions.length} correct',
-                              style: theme.textTheme.titleMedium,
+                  SizedBox(
+                    height: 54,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: QuizDifficulty.values.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, index) {
+                        final difficulty = QuizDifficulty.values[index];
+                        return ChoiceChip(
+                          label: Text(difficulty.label),
+                          selected: _selectedDifficulty == difficulty,
+                          onSelected: (_) {
+                            setState(() => _selectedDifficulty = difficulty);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.all(20),
+                      children: [
+                        if (levelCompleted)
+                          CashoraCard(
+                            color: colors.secondary.withValues(alpha: 0.12),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.verified_outlined,
+                                  color: colors.secondary,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    '${_selectedDifficulty.label} Score: $levelScore / ${questions.length} ($pct%)',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
+                        if (levelCompleted) const SizedBox(height: 12),
+                        for (var i = 0; i < questions.length; i++)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: _buildQuestionCard(
+                              context,
+                              i + 1,
+                              questions[i],
+                              selectedAnswers[questions[i].id],
+                            ),
+                          ),
+                        if (selectedAnswers.isNotEmpty)
+                          CashoraSecondaryButton(
+                            label: 'Reset All Answers',
+                            icon: Icons.refresh,
+                            expand: true,
+                            onPressed: widget.progress.resetQuiz,
+                          ),
+                      ],
                     ),
-                  if (allAnswered) const SizedBox(height: 12),
-                  for (var qIndex = 0; qIndex < _questions.length; qIndex++)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 14),
-                      child: _buildQuestionCard(
-                        context,
-                        qIndex,
-                        _questions[qIndex],
-                        selectedAnswers[qIndex],
-                      ),
-                    ),
+                  ),
                 ],
               );
             },
@@ -147,22 +147,37 @@ class QuizScreen extends StatelessWidget {
 
   Widget _buildQuestionCard(
     BuildContext context,
-    int qIndex,
-    _QuizQuestion item,
+    int displayNumber,
+    QuizQuestion item,
     int? selected,
   ) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final isCorrect = selected == item.correctIndex;
 
     return CashoraCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Question ${qIndex + 1}',
-            style: theme.textTheme.labelMedium?.copyWith(color: colors.secondary),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${item.difficulty.label} • Question $displayNumber',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: colors.secondary,
+                ),
+              ),
+              if (selected != null)
+                Text(
+                  isCorrect ? 'Correct' : 'Incorrect',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: isCorrect ? colors.secondary : AppColors.error,
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(item.question, style: theme.textTheme.titleSmall),
           const SizedBox(height: 10),
           for (var optIndex = 0; optIndex < item.options.length; optIndex++)
@@ -171,7 +186,7 @@ class QuizScreen extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  onPressed: () => _selectAnswer(qIndex, optIndex),
+                  onPressed: () => _selectAnswer(item.id, optIndex),
                   style: OutlinedButton.styleFrom(
                     alignment: Alignment.centerLeft,
                     padding: const EdgeInsets.symmetric(
@@ -179,11 +194,16 @@ class QuizScreen extends StatelessWidget {
                       vertical: 12,
                     ),
                     backgroundColor: selected == optIndex
-                        ? colors.secondary.withValues(alpha: 0.14)
+                        ? (optIndex == item.correctIndex
+                                ? colors.secondary
+                                : AppColors.error)
+                            .withValues(alpha: 0.14)
                         : null,
                     side: BorderSide(
                       color: selected == optIndex
-                          ? colors.secondary
+                          ? (optIndex == item.correctIndex
+                              ? colors.secondary
+                              : AppColors.error)
                           : colors.outlineVariant,
                     ),
                   ),
@@ -196,26 +216,15 @@ class QuizScreen extends StatelessWidget {
               margin: const EdgeInsets.only(top: 4),
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: (selected == item.correctIndex
-                        ? colors.secondary
-                        : colors.error)
+                color: (isCorrect ? colors.secondary : AppColors.error)
                     .withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                '${selected == item.correctIndex ? "Correct" : "Review"}: ${item.explanation}',
+                '${isCorrect ? "Correct" : "Explanation"}: ${item.explanation}',
                 style: theme.textTheme.bodySmall,
               ),
             ),
-          if (selected != null && qIndex == _questions.length - 1) ...[
-            const SizedBox(height: 12),
-            CashoraSecondaryButton(
-              label: 'Reset Answers',
-              icon: Icons.refresh,
-              expand: true,
-              onPressed: progress.resetQuiz,
-            ),
-          ],
         ],
       ),
     );
