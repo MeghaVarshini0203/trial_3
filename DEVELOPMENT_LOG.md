@@ -47,3 +47,21 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`5` tests passed across `design_system_test.dart` and `widget_test.dart`).
+
+---
+
+## Stage 3: Animated Splash Screen, Branding & Launcher Icons
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Generated `assets/icon.png` (`512x512` Navy Blue, Teal, and White ATM safety shield icon) and ran `dart run flutter_launcher_icons` to generate Android `ic_launcher` mipmap icons under `Source-Code/android/app/src/main/res/`.
+- Updated `Source-Code/lib/core/app_constants.dart` with `appTagline = 'Your safety, our priority.'` and `splashDuration = Duration(milliseconds: 2200)`.
+- Created `Source-Code/lib/widgets/cashora_logo.dart` (`CashoraLogo` ATM safety shield emblem).
+- Created `Source-Code/lib/screens/splash_screen.dart` (`SplashScreen`) with fade/scale entrance animations, `CashoraLogo`, `Cashora` title, `"Your safety, our priority."` tagline, progress indicator, and automatic navigation to `_CashoraShell`.
+- Integrated `SplashScreen` into `Source-Code/lib/app.dart` (`AnimatedSwitcher` transition) and added `AppRoutes.splash` in `Source-Code/lib/routes/app_routes.dart`.
+- Added `Source-Code/test/splash_screen_test.dart` and updated `Source-Code/test/widget_test.dart`.
+
+### Verification
+- `dart run flutter_launcher_icons`: Passed (`Successfully generated launcher icons`).
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`6` tests passed across `design_system_test.dart`, `splash_screen_test.dart`, and `widget_test.dart`).

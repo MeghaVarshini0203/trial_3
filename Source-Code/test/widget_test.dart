@@ -7,7 +7,7 @@ void main() {
   testWidgets('Cashora app shell renders navigation and switches tabs', (
     tester,
   ) async {
-    await tester.pumpWidget(const CashoraApp());
+    await tester.pumpWidget(const CashoraApp(showSplash: false));
 
     expect(find.text('Cashora'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
@@ -31,7 +31,7 @@ void main() {
   testWidgets('Cashora theme toggle switches light and dark mode', (
     tester,
   ) async {
-    await tester.pumpWidget(const CashoraApp());
+    await tester.pumpWidget(const CashoraApp(showSplash: false));
 
     final toggleButton = find.byIcon(Icons.dark_mode_outlined);
     expect(toggleButton, findsOneWidget);
