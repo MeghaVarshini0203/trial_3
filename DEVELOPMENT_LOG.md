@@ -272,3 +272,24 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`18` tests passed across all test suites).
+
+---
+
+## Stage 14: Local Bookmarks (Lessons, Safety Tips & Customer Rights)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/bookmark_item.dart` (`BookmarkType` and `BookmarkItem` with JSON serialization).
+- Created `Source-Code/lib/services/bookmark_service.dart` (`BookmarkService`) persisting saved items locally in `SharedPreferences` (`cashora_bookmarks_v1`).
+- Extended `Source-Code/lib/providers/cashora_progress_controller.dart` with `loadBookmarks()`, `isBookmarked()`, `toggleBookmark()`, and `removeBookmark()`.
+- Created `Source-Code/lib/screens/bookmarks_screen.dart` (`BookmarksScreen`) with type filter chips (`All`, `Lesson`, `Safety Tip`, `Customer Right`), detail bottom sheets, empty state, and remove buttons.
+- Added bookmark toggle buttons to:
+  - `Source-Code/lib/screens/modules_screen.dart` (lessons)
+  - `Source-Code/lib/screens/home_screen.dart` (Daily Safety Tip card + AppBar & Quick Action navigation to `Saved Bookmarks`)
+  - `Source-Code/lib/screens/customer_rights_screen.dart` (customer-rights items)
+- Registered `AppRoutes.bookmarks` in `app_routes.dart` & `app.dart`.
+- Added `Source-Code/test/bookmarks_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`20` tests passed across all test suites).

@@ -85,6 +85,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Responsive Layout** | `lib/widgets/responsive_layout.dart` | `ResponsiveLayout` constraining content (`maxWidth: 840`) and computing `1` (< 600px), `2` (>= 600px), or `3` (>= 900px) columns |
 | **ATM Safety Quiz** | `lib/models/quiz_question.dart`, `lib/screens/quiz_screen.dart` | Multi-difficulty (`Beginner`, `Intermediate`, `Advanced`) MCQ quiz with instant answer validation, explanations, score calculation, and `CashoraProgressController` sync |
 | **Quiz Results & Certificate** | `lib/screens/quiz_results_screen.dart`, `lib/services/certificate_service.dart` | Detailed score & percentage breakdown, correct/incorrect answer review with explanations, `Retry Quiz` flow, and downloadable SVG completion certificate |
+| **Bookmarks** | `lib/models/bookmark_item.dart`, `lib/services/bookmark_service.dart`, `lib/screens/bookmarks_screen.dart` | Local `SharedPreferences` bookmarks for Lessons, Daily Safety Tips, and RBI Customer Rights with category filters and removal |
 | **Splash & Branding** | `lib/screens/splash_screen.dart`, `lib/widgets/cashora_logo.dart`, `assets/icon.png` | Animated ATM safety shield splash screen with tagline `"Your safety, our priority."`, auto-navigation, and generated Android launcher icons (`flutter_launcher_icons`) |
 | **Onboarding** | `lib/screens/onboarding_screen.dart`, `lib/services/onboarding_service.dart` | 3-page onboarding flow (ATM Safety, Fraud Prevention, Customer Rights) with `Next`, `Skip`, `Get Started`, page indicators, and `SharedPreferences` completion persistence |
 
@@ -102,6 +103,7 @@ flowchart LR
     Home -- "ATM Issue Solutions" --> Solutions["Solutions (/solutions)"]
     Home -- "Emergency Guide" --> Emergency["Emergency Guide (/emergency)"]
     Home -- "Illustrated Guide" --> Guide["Illustrated Learning Guide (/learning-guide)<br/>Before -> During -> After (Completed)"]
+    Home -- "Saved Bookmarks" --> Bookmarks["Saved Bookmarks (/bookmarks)<br/>View, Filter & Remove"]
     Solutions -- "Select Issue" --> Steps["_SolutionStepsPage<br/>Step-by-Step Progress + RBI Rights Link"]
     Home -- "Pre-Visit Checklist / Progress Chip" --> Checklist["Checklist (/checklist)"]
     Home -- "Take Quiz / Progress Chip" --> Quiz["Quiz (/quiz)"]
@@ -176,7 +178,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`18` tests passed across all 13 test files including `quiz_results_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`20` tests passed across all 14 test files including `bookmarks_test.dart`) |
 
 ---
 
