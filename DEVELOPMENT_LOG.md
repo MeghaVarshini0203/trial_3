@@ -313,3 +313,21 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`21` tests passed across all test suites).
+
+---
+
+## Stage 16: Daily ATM Safety Tips Module (Categorized, Previous Tips & Sharing)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/daily_safety_tip.dart` (`DailySafetyTip`) with 6 categorized tips across `Hardware Check`, `PIN & Keypad`, `Surroundings`, and `Post-Transaction`.
+- Created `Source-Code/lib/screens/daily_tips_screen.dart` (`DailyTipsScreen`) featuring:
+  - Navy/Teal gradient featured **Today's Safety Tip** card with bookmark toggle and share button
+  - Category filter chips (`All`, `Hardware Check`, `PIN & Keypad`, `Surroundings`, `Post-Transaction`)
+  - **Browse Previous Tips** card list with date labels, category tags, bookmark toggles, and clipboard-based sharing (`Clipboard.setData` + confirmation SnackBar)
+- Registered `AppRoutes.dailyTips` in `app_routes.dart` & `app.dart`, added `Daily Safety Tips` quick action in `home_screen.dart`, and linked `GlobalSearchIndex` to `DailySafetyTip.catalog`.
+- Added `Source-Code/test/daily_tips_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`22` tests passed across all test suites).
