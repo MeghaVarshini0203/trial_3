@@ -96,6 +96,7 @@ flowchart LR
     Onboarding -- "Skip / Get Started" --> Home
     Home -- "Search / Category / Safety Modules" --> Modules["Modules (/modules)"]
     Home -- "Fraud Awareness Quick Action" --> Fraud["Fraud (/fraud)"]
+    Home -- "Customer Rights (RBI)" --> Rights["Customer Rights (/rights)"]
     Home -- "Pre-Visit Checklist / Progress Chip" --> Checklist["Checklist (/checklist)"]
     Home -- "Take Quiz / Progress Chip" --> Quiz["Quiz (/quiz)"]
     Modules -- "Tap Module Card" --> Sheet["Modal Bottom Sheet<br/>Step-by-Step Guidance"]
@@ -169,4 +170,14 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`12` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, & `fraud_awareness_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`13` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, `fraud_awareness_test.dart`, & `customer_rights_test.dart`) |
+
+---
+
+## Official RBI References (Verified)
+
+| Topic | Official RBI Circular / Scheme | Date | Reference |
+|---|---|---|---|
+| **Failed ATM Transactions (`T + 5` Days, ₹100/day)** | `RBI/2019-20/67` (`DPSS.CO.PD No.629/02.01.014/2019-20`) | September 20, 2019 (Effective October 15, 2019) | https://www.rbi.org.in |
+| **Unauthorized Withdrawals & Limiting Liability** | `RBI/2017-18/15` (`DBR.No.Leg.BC.78/09.07.005/2017-18`) | July 6, 2017 | https://www.rbi.org.in |
+| **Complaints & Grievance Redressal** | Reserve Bank – Integrated Ombudsman Scheme, 2021 (RB-IOS) | November 12, 2021 | https://cms.rbi.org.in (Helpline: `14448`) |

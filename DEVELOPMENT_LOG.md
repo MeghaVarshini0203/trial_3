@@ -149,3 +149,21 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`12` tests passed across all test suites).
+
+---
+
+## Stage 8: Indian Banking Customer-Rights Module (Verified RBI Sources)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Verified Indian banking customer-rights rules against official Reserve Bank of India (RBI) sources:
+  - `RBI/2019-20/67` (`DPSS.CO.PD No.629/02.01.014/2019-20`, September 20, 2019; effective October 15, 2019): `T + 5` calendar days auto-reversal for failed ATM transactions and ₹100/day suo moto compensation.
+  - `RBI/2017-18/15` (`DBR.No.Leg.BC.78/09.07.005/2017-18`, July 6, 2017): Zero liability within 3 working days for third-party breaches, 10 working days shadow reversal, 90-day resolution, burden of proof on the bank, and customer responsibilities.
+  - Reserve Bank – Integrated Ombudsman Scheme, 2021 (November 12, 2021): 30-day bank complaint window and free escalation via `https://cms.rbi.org.in`, `crpc@rbi.org.in`, or toll-free `14448`.
+- Created `Source-Code/lib/models/customer_right.dart` covering Failed Transactions, Unauthorized Withdrawals, Complaints, Receipts, Customer Responsibilities, and Grievance Procedures with circular titles, dates, and URLs.
+- Created `Source-Code/lib/screens/customer_rights_screen.dart` (`CustomerRightsScreen`), registered `AppRoutes.rights` in `app_routes.dart` & `app.dart`, and added `Customer Rights (RBI)` quick action in `home_screen.dart`.
+- Added `Source-Code/test/customer_rights_test.dart`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`13` tests passed across all test suites).
