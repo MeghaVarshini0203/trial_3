@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/responsive_layout.dart';
+import 'quiz_results_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({
@@ -96,26 +97,50 @@ class _QuizScreenState extends State<QuizScreen> {
                     child: ListView(
                       padding: const EdgeInsets.all(20),
                       children: [
-                        if (levelCompleted)
+                        if (levelCompleted) ...[
                           CashoraCard(
                             color: colors.secondary.withValues(alpha: 0.12),
-                            child: Row(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Icon(
-                                  Icons.verified_outlined,
-                                  color: colors.secondary,
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.verified_outlined,
+                                      color: colors.secondary,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Text(
+                                        '${_selectedDifficulty.label} Score: $levelScore / ${questions.length} ($pct%)',
+                                        style: theme.textTheme.titleMedium,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Text(
-                                    '${_selectedDifficulty.label} Score: $levelScore / ${questions.length} ($pct%)',
-                                    style: theme.textTheme.titleMedium,
-                                  ),
+                                const SizedBox(height: 12),
+                                CashoraPrimaryButton(
+                                  label: 'View Results & Certificate',
+                                  icon: Icons.workspace_premium_outlined,
+                                  expand: true,
+                                  onPressed: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => QuizResultsScreen(
+                                          difficulty: _selectedDifficulty,
+                                          questions: questions,
+                                          selectedAnswers: selectedAnswers,
+                                          onRetry: widget.progress.resetQuiz,
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
                           ),
-                        if (levelCompleted) const SizedBox(height: 12),
+                          const SizedBox(height: 12),
+                        ],
                         for (var i = 0; i < questions.length; i++)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 14),
