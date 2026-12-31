@@ -429,3 +429,20 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`28` tests passed across all test suites).
+
+---
+
+## Stage 22: Content Sharing, About, Help/FAQ & Contact Screens
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/utils/share_helper.dart` (`ShareHelper.shareText`) for safe, formatted clipboard sharing, and added `Share Lesson` and `Share Right` actions to `modules_screen.dart` and `customer_rights_screen.dart`.
+- Created `Source-Code/lib/screens/about_screen.dart` (`AboutScreen` with Cashora logo, version, mission, zero-credential notice, and `Share Cashora` button).
+- Created `Source-Code/lib/screens/help_faq_screen.dart` (`HelpFaqScreen` with expandable `ExpansionTile` FAQs covering privacy, offline use, local storage, certificates, and RBI/cybercrime reporting).
+- Created `Source-Code/lib/screens/contact_screen.dart` (`ContactScreen` with zero-credential privacy banner and copyable official Indian support/escalation contacts: `1930`, `https://cybercrime.gov.in`, `https://cms.rbi.org.in`, `support@cashora.edu.in`).
+- Registered `AppRoutes.about`, `AppRoutes.help`, and `AppRoutes.contact` in `app_routes.dart` & `app.dart`, and linked them in `settings_screen.dart`.
+- Added `Source-Code/test/support_screens_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`31` tests passed across all test suites).

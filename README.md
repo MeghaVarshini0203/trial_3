@@ -93,6 +93,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Profile & Settings** | `lib/screens/settings_screen.dart` | Learning statistics & achievements summary, `System`/`Light`/`Dark` theme selector, global text-size scaling (`0.9x`–`1.3x`), notification preferences, and reset-progress confirmation |
 | **Local Notifications** | `lib/services/notification_service.dart`, `android/app/src/main/AndroidManifest.xml`, `android/app/build.gradle.kts` | Optional local learning reminders & daily ATM safety notifications via `flutter_local_notifications` (`POST_NOTIFICATIONS`, core library desugaring, reminder time picker) |
 | **Reference Library** | `lib/models/reference_resource.dart`, `lib/screens/reference_library_screen.dart` | Curated ATM safety info, RBI customer rights, official banking links (`.rbi.org.in`, `.gov.in`, `.org.in`), emergency reporting links, and copyable helplines (`1930`, `14448`, `112`) with safe external-resource handling |
+| **Content Sharing & Support** | `lib/utils/share_helper.dart`, `lib/screens/about_screen.dart`, `lib/screens/help_faq_screen.dart`, `lib/screens/contact_screen.dart` | Formatted clipboard content sharing across lessons, rights, and tips, plus About, expandable Help/FAQ, and zero-credential Contact & Support screens |
 | **Splash & Branding** | `lib/screens/splash_screen.dart`, `lib/widgets/cashora_logo.dart`, `assets/icon.png` | Animated ATM safety shield splash screen with tagline `"Your safety, our priority."`, auto-navigation, and generated Android launcher icons (`flutter_launcher_icons`) |
 | **Onboarding** | `lib/screens/onboarding_screen.dart`, `lib/services/onboarding_service.dart` | 3-page onboarding flow (ATM Safety, Fraud Prevention, Customer Rights) with `Next`, `Skip`, `Get Started`, page indicators, and `SharedPreferences` completion persistence |
 
@@ -185,7 +186,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`28` tests passed across all 21 test files including `reference_library_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`31` tests passed across all 22 test files including `support_screens_test.dart`) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
 
 ---
