@@ -19,14 +19,27 @@ class CashoraIconBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = color ?? Theme.of(context).colorScheme.secondary;
 
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.14),
-        shape: BoxShape.circle,
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              accent.withValues(alpha: 0.20),
+              accent.withValues(alpha: 0.10),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: accent.withValues(alpha: 0.18),
+            width: 1,
+          ),
+        ),
+        child: Icon(icon, color: accent, size: iconSize),
       ),
-      child: Icon(icon, color: accent, size: iconSize),
     );
   }
 }

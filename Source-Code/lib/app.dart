@@ -301,7 +301,15 @@ class _CashoraShell extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final useRail = constraints.maxWidth >= 720;
-        final body = IndexedStack(index: selectedIndex, children: destinations);
+        final body = AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          child: KeyedSubtree(
+            key: ValueKey<int>(selectedIndex),
+            child: destinations[selectedIndex],
+          ),
+        );
 
         if (useRail) {
           return Scaffold(
