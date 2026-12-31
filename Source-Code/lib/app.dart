@@ -1,50 +1,139 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/calculator_screen.dart';
-import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'core/app_constants.dart';
+import 'routes/app_routes.dart';
+import 'screens/checklist_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/modules_screen.dart';
+import 'screens/quiz_screen.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class CashoraApp extends StatefulWidget {
+  const CashoraApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<CashoraApp> createState() => _CashoraAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _CashoraAppState extends State<CashoraApp> {
+  ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+
+  void _selectTab(CashoraTab tab) {
+    setState(() {
+      _selectedIndex = tab.index;
+    });
+  }
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode =
+          _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
+      HomeScreen(
+        onNavigateTab: _selectTab,
+        themeMode: _themeMode,
+        onToggleTheme: _toggleTheme,
+      ),
+      const ModulesScreen(),
+      const ChecklistScreen(),
+      const QuizScreen(),
     ];
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
-          ],
-        ),
+      home: _CashoraShell(
+        selectedIndex: _selectedIndex,
+        onSelectIndex: (index) => setState(() => _selectedIndex = index),
+        destinations: destinations,
       ),
+      onGenerateRoute: (settings) {
+        final tabIndex = switch (settings.name) {
+          AppRoutes.modules => CashoraTab.modules.index,
+          AppRoutes.checklist => CashoraTab.checklist.index,
+          AppRoutes.quiz => CashoraTab.quiz.index,
+          _ => CashoraTab.home.index,
+        };
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => _CashoraShell(
+            selectedIndex: tabIndex,
+            onSelectIndex: (index) => setState(() => _selectedIndex = index),
+            destinations: destinations,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CashoraShell extends StatelessWidget {
+  const _CashoraShell({
+    required this.selectedIndex,
+    required this.onSelectIndex,
+    required this.destinations,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelectIndex;
+  final List<Widget> destinations;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useRail = constraints.maxWidth >= 720;
+        final body = IndexedStack(index: selectedIndex, children: destinations);
+
+        if (useRail) {
+          return Scaffold(
+            body: Row(
+              children: [
+                NavigationRail(
+                  selectedIndex: selectedIndex,
+                  onDestinationSelected: onSelectIndex,
+                  labelType: NavigationRailLabelType.all,
+                  destinations: [
+                    for (final tab in CashoraTab.values)
+                      NavigationRailDestination(
+                        icon: Icon(tab.icon),
+                        selectedIcon: Icon(tab.selectedIcon),
+                        label: Text(tab.label),
+                      ),
+                  ],
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: body),
+              ],
+            ),
+          );
+        }
+
+        return Scaffold(
+          body: body,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: selectedIndex,
+            onDestinationSelected: onSelectIndex,
+            destinations: [
+              for (final tab in CashoraTab.values)
+                NavigationDestination(
+                  icon: Icon(tab.icon),
+                  selectedIcon: Icon(tab.selectedIcon),
+                  label: tab.label,
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
