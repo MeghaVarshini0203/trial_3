@@ -15,9 +15,9 @@ abstract final class AppColors {
   static const Color darkSurface = Color(0xFF122136);
   static const Color darkSurfaceElevated = Color(0xFF182C47);
 
-  static const Color slateText = Color(0xFF1E293B);
-  static const Color slateMuted = Color(0xFF52657A);
-  static const Color darkMuted = Color(0xFFB6C4D4);
+  static const Color slateText = Color(0xFF0F172A);
+  static const Color slateMuted = Color(0xFF475569);
+  static const Color darkMuted = Color(0xFFCBD5E1);
 
   static const Color success = Color(0xFF0D9488);
   static const Color warning = Color(0xFFD97706);

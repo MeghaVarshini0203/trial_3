@@ -169,8 +169,10 @@ class _CashoraAppState extends State<CashoraApp> {
       themeMode: _themeMode,
       builder: (context, child) {
         final media = MediaQuery.of(context);
+        final effectiveScale =
+            (media.textScaler.scale(1.0) * _textScale).clamp(0.85, 1.45);
         return MediaQuery(
-          data: media.copyWith(textScaler: TextScaler.linear(_textScale)),
+          data: media.copyWith(textScaler: TextScaler.linear(effectiveScale)),
           child: child ?? const SizedBox.shrink(),
         );
       },

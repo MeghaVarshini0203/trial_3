@@ -79,11 +79,14 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Row(
           children: [
-            Icon(Icons.shield_rounded, size: 24),
-            SizedBox(width: 10),
-            Text(
-              AppConstants.appName,
-              style: TextStyle(fontWeight: FontWeight.w700),
+            Icon(Icons.shield_rounded, size: 22),
+            SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                AppConstants.appName,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
             ),
           ],
         ),
@@ -427,7 +430,14 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Your Safety Progress', style: theme.textTheme.titleSmall),
+                  Expanded(
+                    child: Text(
+                      'Your Safety Progress',
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   Text(
                     '$pct%',
                     style: theme.textTheme.titleSmall?.copyWith(
@@ -572,6 +582,7 @@ class _CategoryCard extends StatelessWidget {
 
     return CashoraCard(
       onTap: onTap,
+      semanticsLabel: '$title: $subtitle',
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [

@@ -19,9 +19,12 @@ class CashoraSectionHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(
-          child: Text(
-            title,
-            style: theme.textTheme.titleMedium,
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: theme.textTheme.titleMedium,
+            ),
           ),
         ),
         ?trailing,
