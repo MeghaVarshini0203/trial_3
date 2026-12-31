@@ -27,7 +27,7 @@ class ModulesScreen extends StatelessWidget {
       showDragHandle: true,
       builder: (context) {
         return SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -53,9 +53,45 @@ class ModulesScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 12),
-                Text(module.summary, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 14),
+                Text(
+                  'Explanation',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: colors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(module.explanation, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 14),
+                CashoraCard(
+                  color: colors.secondary.withValues(alpha: 0.10),
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.lightbulb_outline,
+                        size: 20,
+                        color: colors.secondary,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          module.example,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.textTheme.bodyMedium?.color,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 16),
+                Text(
+                  'Actionable Steps',
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: 10),
                 for (var i = 0; i < module.steps.length; i++)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),

@@ -5,7 +5,7 @@ import '../models/safety_module.dart';
 /// Shared state controller for Cashora learning progress, checklist, quiz,
 /// and module category filtering.
 class CashoraProgressController extends ChangeNotifier {
-  static const int totalModules = 4;
+  static int get totalModules => SafetyModule.catalog.length;
   static const int totalChecklistItems = 6;
   static const int totalQuizQuestions = 3;
 
@@ -30,7 +30,7 @@ class CashoraProgressController extends ChangeNotifier {
     final completed = exploredModulesCount +
         checklistCompletedCount +
         quizAnsweredCount;
-    const total = totalModules + totalChecklistItems + totalQuizQuestions;
+    final total = totalModules + totalChecklistItems + totalQuizQuestions;
     return completed / total;
   }
 
