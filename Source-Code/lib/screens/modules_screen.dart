@@ -1,81 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/safety_module.dart';
+import '../providers/cashora_progress_controller.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/cashora_icon_badge.dart';
 import '../widgets/responsive_layout.dart';
 
-class _SafetyModule {
-  const _SafetyModule({
-    required this.title,
-    required this.category,
-    required this.icon,
-    required this.summary,
-    required this.steps,
+class ModulesScreen extends StatelessWidget {
+  const ModulesScreen({
+    super.key,
+    required this.progress,
   });
 
-  final String title;
-  final String category;
-  final IconData icon;
-  final String summary;
-  final List<String> steps;
-}
+  final CashoraProgressController progress;
 
-class ModulesScreen extends StatelessWidget {
-  const ModulesScreen({super.key});
+  void _showModuleDetail(BuildContext context, SafetyModule module) {
+    progress.markModuleExplored(module.id);
 
-  static const List<_SafetyModule> _modules = [
-    _SafetyModule(
-      title: 'Inspecting the ATM & Card Reader',
-      category: 'Hardware Safety',
-      icon: Icons.credit_card_outlined,
-      summary:
-          'Detect skimming overlays and tampered slots before inserting your card.',
-      steps: [
-        'Gently check if the card slot bezel feels loose, bulky, or misaligned.',
-        'Look for mismatched colors, glue residue, or taped edges around the reader.',
-        'Prefer ATMs inside well-lit bank branches over isolated street kiosks.',
-      ],
-    ),
-    _SafetyModule(
-      title: 'PIN Privacy & Shoulder Surfing',
-      category: 'PIN Protection',
-      icon: Icons.password_outlined,
-      summary:
-          'Keep your PIN private from nearby bystanders and pinhole cameras.',
-      steps: [
-        'Always cup your free hand over the keypad while entering your PIN.',
-        'Ask anyone standing too close to step back before starting.',
-        'Inspect the top overhang above the keypad for suspicious pinhole cameras.',
-      ],
-    ),
-    _SafetyModule(
-      title: 'Safe Surroundings & Timing',
-      category: 'Personal Safety',
-      icon: Icons.location_on_outlined,
-      summary:
-          'Choose secure locations and stay alert before and after withdrawing cash.',
-      steps: [
-        'Use ATMs in busy, well-lit areas with working security cameras.',
-        'Have your card ready before approaching so you spend less time at the kiosk.',
-        'Put cash and your card away immediately before stepping away from the machine.',
-      ],
-    ),
-    _SafetyModule(
-      title: 'Card Retention & Failed Dispense',
-      category: 'Emergency Response',
-      icon: Icons.support_agent_outlined,
-      summary:
-          'Know what to do if the ATM keeps your card or does not dispense cash.',
-      steps: [
-        'Never accept help from strangers offering to "fix" or restart the ATM.',
-        'Call your bank using the official number on the back of your card or banking app.',
-        'Freeze or block the card immediately through your bank app if it is retained.',
-      ],
-    ),
-  ];
-
-  void _showModuleDetail(BuildContext context, _SafetyModule module) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
@@ -158,43 +100,97 @@ class ModulesScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Safety Modules')),
-      body: ResponsiveLayout(
-        builder: (context, _) {
-          return ListView.separated(
-            padding: const EdgeInsets.all(20),
-            itemCount: _modules.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final module = _modules[index];
-              return CashoraCard(
-                padding: EdgeInsets.zero,
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 10,
-                  ),
-                  leading: CashoraIconBadge(icon: module.icon),
-                  title: Text(module.title, style: theme.textTheme.titleSmall),
-                  subtitle: Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      module.summary,
-                      style: theme.textTheme.bodySmall,
+    return ListenableBuilder(
+      listenable: progress,
+      builder: (context, _) {
+        final selectedCategory = progress.selectedCategory;
+        final filteredModules = selectedCategory == 'All'
+            ? SafetyModule.catalog
+            : SafetyModule.catalog
+                .where((m) => m.category == selectedCategory)
+                .toList();
+
+        return Scaffold(
+          appBar: AppBar(title: const Text('Safety Modules')),
+          body: ResponsiveLayout(
+            builder: (context, _) {
+              return Column(
+                children: [
+                  SizedBox(
+                    height: 54,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: SafetyModule.categories.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, index) {
+                        final category = SafetyModule.categories[index];
+                        final selected = category == selectedCategory;
+                        return ChoiceChip(
+                          label: Text(category),
+                          selected: selected,
+                          onSelected: (_) => progress.selectCategory(category),
+                        );
+                      },
                     ),
                   ),
-                  trailing: Icon(
-                    Icons.chevron_right,
-                    color: colors.onSurfaceVariant,
+                  Expanded(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.all(20),
+                      itemCount: filteredModules.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final module = filteredModules[index];
+                        final explored =
+                            progress.exploredModuleIds.contains(module.id);
+
+                        return CashoraCard(
+                          padding: EdgeInsets.zero,
+                          child: ListTile(
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
+                            leading: CashoraIconBadge(icon: module.icon),
+                            title: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    module.title,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                ),
+                                if (explored)
+                                  Icon(
+                                    Icons.check_circle,
+                                    size: 18,
+                                    color: colors.secondary,
+                                  ),
+                              ],
+                            ),
+                            subtitle: Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                module.summary,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ),
+                            trailing: Icon(
+                              Icons.chevron_right,
+                              color: colors.onSurfaceVariant,
+                            ),
+                            onTap: () => _showModuleDetail(context, module),
+                          ),
+                        );
+                      },
+                    ),
                   ),
-                  onTap: () => _showModuleDetail(context, module),
-                ),
+                ],
               );
             },
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../providers/cashora_progress_controller.dart';
 import '../theme/app_colors.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
@@ -19,14 +20,14 @@ class _QuizQuestion {
   final String explanation;
 }
 
-class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key});
+class QuizScreen extends StatelessWidget {
+  const QuizScreen({
+    super.key,
+    required this.progress,
+  });
 
-  @override
-  State<QuizScreen> createState() => _QuizScreenState();
-}
+  final CashoraProgressController progress;
 
-class _QuizScreenState extends State<QuizScreen> {
   static const List<_QuizQuestion> _questions = [
     _QuizQuestion(
       question: 'What should you do if the ATM card slot feels loose or bulky?',
@@ -63,69 +64,84 @@ class _QuizScreenState extends State<QuizScreen> {
     ),
   ];
 
-  final Map<int, int> _selectedAnswers = <int, int>{};
-
-  int get _score {
-    var total = 0;
+  void _selectAnswer(int qIndex, int optIndex) {
+    final updated = Map<int, int>.from(progress.quizAnswers)
+      ..[qIndex] = optIndex;
+    var score = 0;
     for (var i = 0; i < _questions.length; i++) {
-      if (_selectedAnswers[i] == _questions[i].correctIndex) {
-        total++;
+      if (updated[i] == _questions[i].correctIndex) {
+        score++;
       }
     }
-    return total;
+    progress.updateQuizState(updated, score);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final allAnswered = _selectedAnswers.length == _questions.length;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('ATM Safety Quiz'),
-        actions: [
-          if (_selectedAnswers.isNotEmpty)
-            TextButton(
-              onPressed: () => setState(_selectedAnswers.clear),
-              child: const Text(
-                'Retake',
-                style: TextStyle(color: AppColors.white),
-              ),
-            ),
-        ],
-      ),
-      body: ResponsiveLayout(
-        builder: (context, _) {
-          return ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              if (allAnswered)
-                CashoraCard(
-                  color: colors.secondary.withValues(alpha: 0.12),
-                  child: Row(
-                    children: [
-                      Icon(Icons.verified_outlined, color: colors.secondary),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'Score: $_score / ${_questions.length} correct',
-                          style: theme.textTheme.titleMedium,
-                        ),
-                      ),
-                    ],
+    return ListenableBuilder(
+      listenable: progress,
+      builder: (context, _) {
+        final selectedAnswers = progress.quizAnswers;
+        final allAnswered = selectedAnswers.length == _questions.length;
+
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('ATM Safety Quiz'),
+            actions: [
+              if (selectedAnswers.isNotEmpty)
+                TextButton(
+                  onPressed: progress.resetQuiz,
+                  child: const Text(
+                    'Retake',
+                    style: TextStyle(color: AppColors.white),
                   ),
                 ),
-              if (allAnswered) const SizedBox(height: 12),
-              for (var qIndex = 0; qIndex < _questions.length; qIndex++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: _buildQuestionCard(context, qIndex, _questions[qIndex]),
-                ),
             ],
-          );
-        },
-      ),
+          ),
+          body: ResponsiveLayout(
+            builder: (context, _) {
+              return ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  if (allAnswered)
+                    CashoraCard(
+                      color: colors.secondary.withValues(alpha: 0.12),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.verified_outlined,
+                            color: colors.secondary,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Score: ${progress.quizScore} / ${_questions.length} correct',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (allAnswered) const SizedBox(height: 12),
+                  for (var qIndex = 0; qIndex < _questions.length; qIndex++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: _buildQuestionCard(
+                        context,
+                        qIndex,
+                        _questions[qIndex],
+                        selectedAnswers[qIndex],
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -133,10 +149,10 @@ class _QuizScreenState extends State<QuizScreen> {
     BuildContext context,
     int qIndex,
     _QuizQuestion item,
+    int? selected,
   ) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final selected = _selectedAnswers[qIndex];
 
     return CashoraCard(
       child: Column(
@@ -155,11 +171,7 @@ class _QuizScreenState extends State<QuizScreen> {
               child: SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
-                  onPressed: () {
-                    setState(() {
-                      _selectedAnswers[qIndex] = optIndex;
-                    });
-                  },
+                  onPressed: () => _selectAnswer(qIndex, optIndex),
                   style: OutlinedButton.styleFrom(
                     alignment: Alignment.centerLeft,
                     padding: const EdgeInsets.symmetric(
@@ -201,7 +213,7 @@ class _QuizScreenState extends State<QuizScreen> {
               label: 'Reset Answers',
               icon: Icons.refresh,
               expand: true,
-              onPressed: () => setState(_selectedAnswers.clear),
+              onPressed: progress.resetQuiz,
             ),
           ],
         ],

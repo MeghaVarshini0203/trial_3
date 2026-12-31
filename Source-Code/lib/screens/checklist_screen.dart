@@ -1,17 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../providers/cashora_progress_controller.dart';
 import '../theme/app_colors.dart';
 import '../widgets/cashora_card.dart';
 import '../widgets/responsive_layout.dart';
 
-class ChecklistScreen extends StatefulWidget {
-  const ChecklistScreen({super.key});
+class ChecklistScreen extends StatelessWidget {
+  const ChecklistScreen({
+    super.key,
+    required this.progress,
+  });
 
-  @override
-  State<ChecklistScreen> createState() => _ChecklistScreenState();
-}
+  final CashoraProgressController progress;
 
-class _ChecklistScreenState extends State<ChecklistScreen> {
   static const List<String> _items = [
     'ATM is in a well-lit, visible area with no suspicious loiterers.',
     'Card reader slot is firm, flush, and free of loose attachments.',
@@ -21,90 +22,93 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
     'Cash is secured before leaving the ATM kiosk.',
   ];
 
-  final Set<int> _checked = <int>{};
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final progress = _checked.length / _items.length;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('ATM Safety Checklist'),
-        actions: [
-          if (_checked.isNotEmpty)
-            TextButton(
-              onPressed: () => setState(_checked.clear),
-              child: const Text(
-                'Reset',
-                style: TextStyle(color: AppColors.white),
-              ),
-            ),
-        ],
-      ),
-      body: ResponsiveLayout(
-        builder: (context, _) {
-          return ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              CashoraCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return ListenableBuilder(
+      listenable: progress,
+      builder: (context, _) {
+        final checked = progress.checkedChecklistItems;
+        final ratio = checked.length / _items.length;
+
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('ATM Safety Checklist'),
+            actions: [
+              if (checked.isNotEmpty)
+                TextButton(
+                  onPressed: progress.resetChecklist,
+                  child: const Text(
+                    'Reset',
+                    style: TextStyle(color: AppColors.white),
+                  ),
+                ),
+            ],
+          ),
+          body: ResponsiveLayout(
+            builder: (context, _) {
+              return ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  CashoraCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Pre-Transaction Readiness',
-                          style: theme.textTheme.titleSmall,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Pre-Transaction Readiness',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            Text(
+                              '${checked.length} / ${_items.length}',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: colors.secondary,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          '${_checked.length} / ${_items.length}',
-                          style: theme.textTheme.titleSmall?.copyWith(
+                        const SizedBox(height: 10),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: ratio,
+                            minHeight: 8,
                             color: colors.secondary,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(999),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 8,
-                        color: colors.secondary,
+                  ),
+                  const SizedBox(height: 12),
+                  for (var i = 0; i < _items.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: CashoraCard(
+                        padding: EdgeInsets.zero,
+                        child: CheckboxListTile(
+                          value: checked.contains(i),
+                          activeColor: colors.secondary,
+                          title: Text(
+                            _items[i],
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                          onChanged: (value) => progress.toggleChecklistItem(
+                            i,
+                            value ?? false,
+                          ),
+                        ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              for (var i = 0; i < _items.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: CashoraCard(
-                    padding: EdgeInsets.zero,
-                    child: CheckboxListTile(
-                      value: _checked.contains(i),
-                      activeColor: colors.secondary,
-                      title: Text(_items[i], style: theme.textTheme.bodyMedium),
-                      onChanged: (value) {
-                        setState(() {
-                          if (value ?? false) {
-                            _checked.add(i);
-                          } else {
-                            _checked.remove(i);
-                          }
-                        });
-                      },
-                    ),
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
+                ],
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }

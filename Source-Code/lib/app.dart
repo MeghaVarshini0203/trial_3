@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'providers/cashora_progress_controller.dart';
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
 import 'screens/checklist_screen.dart';
@@ -33,6 +34,14 @@ class _CashoraAppState extends State<CashoraApp> {
   late bool _showingSplash = widget.showSplash;
   bool _onboardingChecked = false;
   bool _onboardingCompleted = false;
+  final CashoraProgressController _progressController =
+      CashoraProgressController();
+
+  @override
+  void dispose() {
+    _progressController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -87,10 +96,11 @@ class _CashoraAppState extends State<CashoraApp> {
         onNavigateTab: _selectTab,
         themeMode: _themeMode,
         onToggleTheme: _toggleTheme,
+        progress: _progressController,
       ),
-      const ModulesScreen(),
-      const ChecklistScreen(),
-      const QuizScreen(),
+      ModulesScreen(progress: _progressController),
+      ChecklistScreen(progress: _progressController),
+      QuizScreen(progress: _progressController),
     ];
 
     final Widget activeScreen;
