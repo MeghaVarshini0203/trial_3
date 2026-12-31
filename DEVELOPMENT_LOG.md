@@ -513,3 +513,17 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`38` tests passed across all test suites).
+
+---
+
+## Stage 27: Expanded ATM Education (Case Studies, Practical Activities & Indian Guidance)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Expanded `Source-Code/lib/models/safety_module.dart` (`SafetyModule`) with `caseStudy`, `practicalActivity`, and `indianGuidance` fields across all 7 ATM safety modules.
+- Updated `Source-Code/lib/screens/modules_screen.dart` detail bottom sheets to render **Case Study**, **Practical Activity**, and **Verified Indian Banking Guidance** (`RBI/2019-20/67`, `RBI/2017-18/15`, `RB-IOS 2021`, `1930`, `112`, `cms.rbi.org.in`, `cybercrime.gov.in`).
+- Updated `Source-Code/test/modules_screen_test.dart` and `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`38` tests passed across all test suites).

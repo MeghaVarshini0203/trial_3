@@ -28,6 +28,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Explanation'), findsOneWidget);
+      expect(find.text('Case Study'), findsOneWidget);
+      expect(find.text('Practical Activity'), findsOneWidget);
+      expect(find.text('Verified Indian Banking Guidance'), findsOneWidget);
       expect(find.text('Actionable Steps'), findsOneWidget);
       expect(find.textContaining('Example:'), findsOneWidget);
       expect(controller.exploredModulesCount, 1);

@@ -90,6 +90,48 @@ class ModulesScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
+                  'Case Study',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: colors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(module.caseStudy, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 14),
+                Text(
+                  'Practical Activity',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: colors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  module.practicalActivity,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 14),
+                CashoraCard(
+                  color: colors.primary.withValues(alpha: 0.08),
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Verified Indian Banking Guidance',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: colors.primary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        module.indianGuidance,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
                   'Actionable Steps',
                   style: theme.textTheme.titleSmall,
                 ),
