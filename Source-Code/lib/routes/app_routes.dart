@@ -44,6 +44,7 @@ enum CashoraTab {
 abstract final class AppRoutes {
   static const String root = '/';
   static const String splash = '/splash';
+  static const String onboarding = '/onboarding';
   static const String home = '/home';
   static const String modules = '/modules';
   static const String checklist = '/checklist';

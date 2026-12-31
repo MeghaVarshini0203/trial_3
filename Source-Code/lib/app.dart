@@ -5,8 +5,10 @@ import 'routes/app_routes.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/modules_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/splash_screen.dart';
+import 'services/onboarding_service.dart';
 import 'theme/app_theme.dart';
 
 class CashoraApp extends StatefulWidget {
@@ -14,10 +16,12 @@ class CashoraApp extends StatefulWidget {
     super.key,
     this.showSplash = true,
     this.splashDuration = AppConstants.splashDuration,
+    this.onboardingService = const OnboardingService(),
   });
 
   final bool showSplash;
   final Duration splashDuration;
+  final OnboardingService onboardingService;
 
   @override
   State<CashoraApp> createState() => _CashoraAppState();
@@ -27,6 +31,24 @@ class _CashoraAppState extends State<CashoraApp> {
   ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
   late bool _showingSplash = widget.showSplash;
+  bool _onboardingChecked = false;
+  bool _onboardingCompleted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOnboardingStatus();
+  }
+
+  Future<void> _loadOnboardingStatus() async {
+    final completed = await widget.onboardingService.isCompleted();
+    if (mounted) {
+      setState(() {
+        _onboardingCompleted = completed;
+        _onboardingChecked = true;
+      });
+    }
+  }
 
   void _selectTab(CashoraTab tab) {
     setState(() {
@@ -49,6 +71,15 @@ class _CashoraAppState extends State<CashoraApp> {
     }
   }
 
+  Future<void> _completeOnboarding() async {
+    await widget.onboardingService.setCompleted(true);
+    if (mounted) {
+      setState(() {
+        _onboardingCompleted = true;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
@@ -62,6 +93,27 @@ class _CashoraAppState extends State<CashoraApp> {
       const QuizScreen(),
     ];
 
+    final Widget activeScreen;
+    if (_showingSplash || !_onboardingChecked) {
+      activeScreen = SplashScreen(
+        key: const ValueKey('cashora-splash'),
+        duration: widget.splashDuration,
+        onFinished: _completeSplash,
+      );
+    } else if (!_onboardingCompleted) {
+      activeScreen = OnboardingScreen(
+        key: const ValueKey('cashora-onboarding'),
+        onComplete: _completeOnboarding,
+      );
+    } else {
+      activeScreen = _CashoraShell(
+        key: const ValueKey('cashora-shell'),
+        selectedIndex: _selectedIndex,
+        onSelectIndex: (index) => setState(() => _selectedIndex = index),
+        destinations: destinations,
+      );
+    }
+
     return MaterialApp(
       title: AppConstants.appName,
       debugShowCheckedModeBanner: false,
@@ -70,19 +122,7 @@ class _CashoraAppState extends State<CashoraApp> {
       themeMode: _themeMode,
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),
-        child: _showingSplash
-            ? SplashScreen(
-                key: const ValueKey('cashora-splash'),
-                duration: widget.splashDuration,
-                onFinished: _completeSplash,
-              )
-            : _CashoraShell(
-                key: const ValueKey('cashora-shell'),
-                selectedIndex: _selectedIndex,
-                onSelectIndex: (index) =>
-                    setState(() => _selectedIndex = index),
-                destinations: destinations,
-              ),
+        child: activeScreen,
       ),
       onGenerateRoute: (settings) {
         final tabIndex = switch (settings.name) {
