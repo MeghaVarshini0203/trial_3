@@ -83,6 +83,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Icon Badges** | `lib/widgets/cashora_icon_badge.dart` | `CashoraIconBadge` rendering accent-tinted circular icon containers |
 | **Section Headers** | `lib/widgets/cashora_section_header.dart` | `CashoraSectionHeader` for consistent section titles and trailing actions |
 | **Responsive Layout** | `lib/widgets/responsive_layout.dart` | `ResponsiveLayout` constraining content (`maxWidth: 840`) and computing `1` (< 600px), `2` (>= 600px), or `3` (>= 900px) columns |
+| **ATM Safety Quiz** | `lib/models/quiz_question.dart`, `lib/screens/quiz_screen.dart` | Multi-difficulty (`Beginner`, `Intermediate`, `Advanced`) MCQ quiz with instant answer validation, explanations, score calculation, and `CashoraProgressController` sync |
 | **Splash & Branding** | `lib/screens/splash_screen.dart`, `lib/widgets/cashora_logo.dart`, `assets/icon.png` | Animated ATM safety shield splash screen with tagline `"Your safety, our priority."`, auto-navigation, and generated Android launcher icons (`flutter_launcher_icons`) |
 | **Onboarding** | `lib/screens/onboarding_screen.dart`, `lib/services/onboarding_service.dart` | 3-page onboarding flow (ATM Safety, Fraud Prevention, Customer Rights) with `Next`, `Skip`, `Get Started`, page indicators, and `SharedPreferences` completion persistence |
 
@@ -174,7 +175,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`16` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, `fraud_awareness_test.dart`, `customer_rights_test.dart`, `solutions_screen_test.dart`, `emergency_guide_test.dart`, & `learning_guide_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`17` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, `fraud_awareness_test.dart`, `customer_rights_test.dart`, `solutions_screen_test.dart`, `emergency_guide_test.dart`, `learning_guide_test.dart`, & `quiz_screen_test.dart`) |
 
 ---
 

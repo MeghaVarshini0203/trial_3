@@ -234,3 +234,22 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`16` tests passed across all test suites).
+
+---
+
+## Stage 12: Multi-Level ATM Safety Quiz (Beginner, Intermediate & Advanced)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/quiz_question.dart` (`QuizDifficulty` enum and `QuizQuestion` catalog) with 9 multiple-choice questions across `Beginner`, `Intermediate`, and `Advanced` difficulty levels.
+- Updated `Source-Code/lib/providers/cashora_progress_controller.dart` so `totalQuizQuestions` dynamically tracks `QuizQuestion.catalog.length`.
+- Upgraded `Source-Code/lib/screens/quiz_screen.dart` with:
+  - Difficulty filter chips (`Beginner`, `Intermediate`, `Advanced`)
+  - Immediate answer validation (`Correct` / `Incorrect` indicators and color-coded option borders)
+  - Detailed explanations for every question
+  - Per-difficulty score calculation (`Score: X / Y (Z%)`) and `Retake` / `Reset All Answers` actions
+- Added `Source-Code/test/quiz_screen_test.dart` and documented the quiz architecture in `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`17` tests passed across all test suites).
