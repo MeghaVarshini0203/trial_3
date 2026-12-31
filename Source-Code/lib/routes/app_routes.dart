@@ -61,6 +61,7 @@ abstract final class AppRoutes {
   static const String bookmarks = '/bookmarks';
   static const String search = '/search';
   static const String dailyTips = '/daily-tips';
+  static const String progress = '/progress';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
 }

@@ -14,6 +14,7 @@ import 'screens/home_screen.dart';
 import 'screens/learning_guide_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/progress_dashboard_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/solutions_screen.dart';
 import 'screens/splash_screen.dart';
@@ -167,6 +168,13 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => DailyTipsScreen(progress: _progressController),
+          );
+        }
+        if (settings.name == AppRoutes.progress) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) =>
+                ProgressDashboardScreen(progress: _progressController),
           );
         }
         if (settings.name == AppRoutes.solutions) {
