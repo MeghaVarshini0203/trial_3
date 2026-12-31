@@ -482,3 +482,18 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`33` tests passed across all test suites).
+
+---
+
+## Stage 25: 100+ Quiz Questions, Timed/Daily Quizzes, Scenarios & Activities
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Expanded `Source-Code/lib/models/quiz_question.dart` to **107 distinct ATM safety questions** across `Beginner`, `Intermediate`, and `Advanced` levels, including scenario-based questions (`isScenario`) and deterministic 5-question `QuizQuestion.dailyQuestions(date)`.
+- Updated `Source-Code/lib/screens/quiz_screen.dart` with `Standard`, `Timed Quiz` (3-minute countdown timer), and `Daily Quiz` modes.
+- Created `Source-Code/lib/screens/activities_screen.dart` (`ActivitiesScreen`) with interactive drills (`Spot the Skimmer Drill`, `PIN Shielding Simulation`, `Retained Card Triage`) and registered `AppRoutes.activities`.
+- Added `Source-Code/test/activities_test.dart` and updated `README.md` and affected test expectations.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`36` tests passed across all test suites).

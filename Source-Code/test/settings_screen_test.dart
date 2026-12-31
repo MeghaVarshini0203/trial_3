@@ -39,7 +39,7 @@ void main() {
 
       expect(find.text('Profile & Settings'), findsOneWidget);
       expect(find.text('Lessons: 1/7'), findsOneWidget);
-      expect(find.text('Quiz Score: 3/9'), findsOneWidget);
+      expect(find.text('Quiz Score: 3/107'), findsOneWidget);
 
       await tester.tap(find.text('Dark'));
       await tester.pumpAndSettle();

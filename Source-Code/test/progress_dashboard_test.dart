@@ -39,7 +39,7 @@ void main() {
       expect(find.text('Achievements unlocked: 3 / 5'), findsOneWidget);
       expect(find.text('Completed Lessons'), findsOneWidget);
       expect(find.text('1 / 7'), findsOneWidget);
-      expect(find.text('3 / 9 (100%)'), findsOneWidget);
+      expect(find.text('3 / 107 (100%)'), findsOneWidget);
       expect(find.text('1 saved'), findsOneWidget);
 
       await tester.scrollUntilVisible(

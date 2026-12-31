@@ -18,7 +18,9 @@ void main() {
         }
       });
 
-      final questions = QuizQuestion.forDifficulty(QuizDifficulty.beginner);
+      final questions = QuizQuestion.forDifficulty(
+        QuizDifficulty.beginner,
+      ).take(3).toList();
       // 2 correct, 1 incorrect
       final answers = <int, int>{
         questions[0].id: questions[0].correctIndex,

@@ -18,6 +18,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Your Safety Progress'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Daily Safety Tip'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Daily Safety Tip'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), 'skimming');
@@ -38,6 +43,11 @@ void main() {
       await tester.pumpWidget(const CashoraApp(showSplash: false));
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(
+        find.textContaining('Always tug gently on the card reader bezel'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.textContaining('Always tug gently on the card reader bezel'),
         findsOneWidget,

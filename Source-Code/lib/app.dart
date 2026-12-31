@@ -4,6 +4,7 @@ import 'providers/cashora_progress_controller.dart';
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
+import 'screens/activities_screen.dart';
 import 'screens/bookmarks_screen.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/contact_screen.dart';
@@ -246,6 +247,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const ContactScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.activities) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const ActivitiesScreen(),
           );
         }
         if (settings.name == AppRoutes.solutions) {

@@ -83,7 +83,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Icon Badges** | `lib/widgets/cashora_icon_badge.dart` | `CashoraIconBadge` rendering accent-tinted gradient circular icon containers |
 | **Section Headers** | `lib/widgets/cashora_section_header.dart` | `CashoraSectionHeader` for consistent section titles and trailing actions |
 | **Responsive Layout** | `lib/widgets/responsive_layout.dart` | `ResponsiveLayout` constraining content (`maxWidth: 840`) and computing `1` (< 600px), `2` (>= 600px), or `3` (>= 900px) columns |
-| **ATM Safety Quiz** | `lib/models/quiz_question.dart`, `lib/screens/quiz_screen.dart` | Multi-difficulty (`Beginner`, `Intermediate`, `Advanced`) MCQ quiz with instant answer validation, explanations, score calculation, and `CashoraProgressController` sync |
+| **ATM Safety Quiz** | `lib/models/quiz_question.dart`, `lib/screens/quiz_screen.dart`, `lib/screens/activities_screen.dart` | 107 ATM safety & scenario questions across `Beginner`, `Intermediate`, and `Advanced` levels, `Standard` / `Timed Quiz` / `Daily Quiz` modes, and interactive hands-on learning activities |
 | **Quiz Results & Certificate** | `lib/screens/quiz_results_screen.dart`, `lib/services/certificate_service.dart` | Detailed score & percentage breakdown, correct/incorrect answer review with explanations, `Retry Quiz` flow, and downloadable SVG completion certificate |
 | **Bookmarks** | `lib/models/bookmark_item.dart`, `lib/services/bookmark_service.dart`, `lib/screens/bookmarks_screen.dart` | Local `SharedPreferences` bookmarks for Lessons, Daily Safety Tips, and RBI Customer Rights with category filters and removal |
 | **Global Search** | `lib/models/global_search_item.dart`, `lib/screens/global_search_screen.dart` | Unified search across Lessons, Fraud Types, Customer Rights, ATM Solutions, and Safety Tips with suggestions, badged results, and empty-state recovery |
@@ -186,7 +186,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`33` tests passed across all 23 test files including `responsive_accessibility_test.dart` at `360x780` `1.35x`, `768x1024`, and `1200x800`) |
+| Widget & Unit Tests | `flutter test` | Passed (`36` tests passed across all 24 test files including `activities_test.dart`) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
 
 ---
