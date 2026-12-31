@@ -543,3 +543,15 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`40` tests passed across all test suites).
+
+---
+
+## Stage 29: Android Release Verification & APK Build
+**Date:** 2026-12-31
+
+### Release Verification
+- Verified `Source-Code/android/app/build.gradle.kts` (`namespace = "com.cashora.app"`, `applicationId = "com.cashora.app"`, `isCoreLibraryDesugaringEnabled = true`), `Source-Code/android/app/src/main/AndroidManifest.xml` (`android:label="Cashora"`, `POST_NOTIFICATIONS`), and `Source-Code/pubspec.yaml` (`name: cashora`, `version: 1.0.0+1`).
+- Ran `flutter analyze`: Passed (`No issues found!`).
+- Ran `flutter test`: Passed (`40` tests passed across all 26 test files).
+- Built release APK: `flutter build apk --release` -> `Source-Code/build/app/outputs/flutter-apk/app-release.apk` (`51.4 MB`).
+- Copied release artifact to `apk/Cashora.apk` (`53,885,705` bytes).

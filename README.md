@@ -191,6 +191,7 @@ flutter run
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
 | Widget & Unit Tests | `flutter test` | Passed (`40` tests passed across all 26 test files including `auth_test.dart`) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
+| Android Release APK | `flutter build apk --release` | Passed (`apk/Cashora.apk` — `51.4 MB` / `53,885,705` bytes) |
 
 ---
 
