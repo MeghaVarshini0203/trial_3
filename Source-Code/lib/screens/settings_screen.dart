@@ -4,6 +4,7 @@ import '../models/achievement.dart';
 import '../providers/cashora_progress_controller.dart';
 import '../routes/app_routes.dart';
 import '../services/local_storage_service.dart';
+import '../services/notification_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/cashora_buttons.dart';
 import '../widgets/cashora_card.dart';
@@ -14,7 +15,7 @@ import '../widgets/responsive_layout.dart';
 /// Profile and Settings screen with learning statistics, achievements,
 /// theme preferences, text-size controls, notification preferences, and reset-progress confirmation.
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({
+  SettingsScreen({
     super.key,
     required this.progress,
     required this.themeMode,
@@ -22,7 +23,8 @@ class SettingsScreen extends StatefulWidget {
     required this.textScale,
     required this.onChangeTextScale,
     this.storageService = const LocalStorageService(),
-  });
+    NotificationService? notificationService,
+  }) : notificationService = notificationService ?? NotificationService();
 
   final CashoraProgressController progress;
   final ThemeMode themeMode;
@@ -30,6 +32,7 @@ class SettingsScreen extends StatefulWidget {
   final double textScale;
   final ValueChanged<double> onChangeTextScale;
   final LocalStorageService storageService;
+  final NotificationService notificationService;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -73,6 +76,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
       hour: _reminderHour,
       minute: _reminderMinute,
     );
+    final granted = await widget.notificationService.applyPreferences(
+      learningReminder: _learningReminder,
+      dailyTip: _dailyTipReminder,
+      hour: _reminderHour,
+      minute: _reminderMinute,
+    );
+    if (!granted && mounted && (_learningReminder || _dailyTipReminder)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Notification permission is required to schedule local reminders.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _pickReminderTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: _reminderHour, minute: _reminderMinute),
+    );
+    if (picked != null) {
+      setState(() {
+        _reminderHour = picked.hour;
+        _reminderMinute = picked.minute;
+      });
+      await _saveNotificationPrefs();
+    }
   }
 
   Future<void> _confirmResetProgress() async {
@@ -280,6 +312,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             setState(() => _dailyTipReminder = value);
                             _saveNotificationPrefs();
                           },
+                        ),
+                        const Divider(height: 1),
+                        ListTile(
+                          leading: const Icon(Icons.access_time),
+                          title: const Text('Reminder Time'),
+                          subtitle: Text(
+                            '${_reminderHour.toString().padLeft(2, '0')}:${_reminderMinute.toString().padLeft(2, '0')}',
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: _pickReminderTime,
                         ),
                       ],
                     ),
