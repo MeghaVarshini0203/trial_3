@@ -79,8 +79,8 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Typography** | `lib/theme/app_typography.dart` | `AppTypography.buildTextTheme` defining `headline*`, `title*`, `body*`, and `label*` scales |
 | **Themes** | `lib/theme/app_theme.dart` | `AppTheme.light` and `AppTheme.dark` configuring `ColorScheme`, `AppBarTheme`, `CardThemeData`, `IconThemeData`, `NavigationBarThemeData`, `FilledButtonThemeData`, `OutlinedButtonThemeData`, and `TextButtonThemeData` |
 | **Buttons** | `lib/widgets/cashora_buttons.dart` | `CashoraPrimaryButton` and `CashoraSecondaryButton` with optional icons and full-width support |
-| **Cards** | `lib/widgets/cashora_card.dart` | `CashoraCard` with unified 18px radius, padding, and optional `InkWell` tap handling |
-| **Icon Badges** | `lib/widgets/cashora_icon_badge.dart` | `CashoraIconBadge` rendering accent-tinted circular icon containers |
+| **Cards** | `lib/widgets/cashora_card.dart` | `CashoraCard` with unified 18px radius, subtle light-mode shadow, optional `InkWell` tap handling, and `semanticsLabel` support |
+| **Icon Badges** | `lib/widgets/cashora_icon_badge.dart` | `CashoraIconBadge` rendering accent-tinted gradient circular icon containers |
 | **Section Headers** | `lib/widgets/cashora_section_header.dart` | `CashoraSectionHeader` for consistent section titles and trailing actions |
 | **Responsive Layout** | `lib/widgets/responsive_layout.dart` | `ResponsiveLayout` constraining content (`maxWidth: 840`) and computing `1` (< 600px), `2` (>= 600px), or `3` (>= 900px) columns |
 | **ATM Safety Quiz** | `lib/models/quiz_question.dart`, `lib/screens/quiz_screen.dart` | Multi-difficulty (`Beginner`, `Intermediate`, `Advanced`) MCQ quiz with instant answer validation, explanations, score calculation, and `CashoraProgressController` sync |
