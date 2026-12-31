@@ -5,6 +5,7 @@ import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
 import 'screens/activities_screen.dart';
+import 'screens/auth_screen.dart';
 import 'screens/bookmarks_screen.dart';
 import 'screens/checklist_screen.dart';
 import 'screens/contact_screen.dart';
@@ -25,6 +26,7 @@ import 'screens/reference_library_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/solutions_screen.dart';
 import 'screens/splash_screen.dart';
+import 'services/auth_service.dart';
 import 'services/local_storage_service.dart';
 import 'services/onboarding_service.dart';
 import 'theme/app_theme.dart';
@@ -56,10 +58,12 @@ class _CashoraAppState extends State<CashoraApp> {
   bool _onboardingCompleted = false;
   final CashoraProgressController _progressController =
       CashoraProgressController();
+  final AuthService _authService = AuthService();
 
   @override
   void dispose() {
     _progressController.dispose();
+    _authService.dispose();
     super.dispose();
   }
 
@@ -73,7 +77,10 @@ class _CashoraAppState extends State<CashoraApp> {
     final completed = await widget.onboardingService.isCompleted();
     final savedTheme = await widget.storageService.loadThemeMode();
     final savedScale = await widget.storageService.loadTextScale();
-    await _progressController.loadAll();
+    await Future.wait([
+      _progressController.loadAll(),
+      _authService.restoreSession(),
+    ]);
     if (mounted) {
       setState(() {
         _onboardingCompleted = completed;
@@ -260,6 +267,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => GamificationScreen(progress: _progressController),
+          );
+        }
+        if (settings.name == AppRoutes.auth) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => AuthScreen(authService: _authService),
           );
         }
         if (settings.name == AppRoutes.solutions) {
