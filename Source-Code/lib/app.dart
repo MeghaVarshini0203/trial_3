@@ -8,6 +8,7 @@ import 'screens/customer_rights_screen.dart';
 import 'screens/emergency_guide_screen.dart';
 import 'screens/fraud_awareness_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/learning_guide_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/quiz_screen.dart';
@@ -156,6 +157,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const EmergencyGuideScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.learningGuide) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const LearningGuideScreen(),
           );
         }
         final tabIndex = switch (settings.name) {
