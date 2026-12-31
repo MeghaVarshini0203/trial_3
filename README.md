@@ -59,7 +59,9 @@ flowchart TD
     App --> Theme["theme/<br/>app_colors, app_typography, app_theme"]
     App --> Routes["routes/app_routes.dart<br/>CashoraTab & AppRoutes"]
     App --> Splash["screens/splash_screen.dart<br/>Animated Splash + CashoraLogo"]
-    Splash -- "Auto-navigate (2.2s)" --> Shell["_CashoraShell<br/>Responsive NavigationBar / NavigationRail"]
+    Splash -- "First Launch" --> Onboarding["screens/onboarding_screen.dart<br/>3-Page Onboarding + SharedPreferences"]
+    Onboarding -- "Skip / Get Started" --> Shell
+    Splash -- "Returning User" --> Shell["_CashoraShell<br/>Responsive NavigationBar / NavigationRail"]
     Shell --> Widgets["widgets/<br/>Buttons, Card, IconBadge, SectionHeader, ResponsiveLayout"]
     Widgets --> Home["screens/home_screen.dart<br/>Dashboard & Theme Toggle"]
     Widgets --> Modules["screens/modules_screen.dart<br/>ATM Safety Modules + Detail Sheet"]
@@ -82,6 +84,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Section Headers** | `lib/widgets/cashora_section_header.dart` | `CashoraSectionHeader` for consistent section titles and trailing actions |
 | **Responsive Layout** | `lib/widgets/responsive_layout.dart` | `ResponsiveLayout` constraining content (`maxWidth: 840`) and computing `1` (< 600px), `2` (>= 600px), or `3` (>= 900px) columns |
 | **Splash & Branding** | `lib/screens/splash_screen.dart`, `lib/widgets/cashora_logo.dart`, `assets/icon.png` | Animated ATM safety shield splash screen with tagline `"Your safety, our priority."`, auto-navigation, and generated Android launcher icons (`flutter_launcher_icons`) |
+| **Onboarding** | `lib/screens/onboarding_screen.dart`, `lib/services/onboarding_service.dart` | 3-page onboarding flow (ATM Safety, Fraud Prevention, Customer Rights) with `Next`, `Skip`, `Get Started`, page indicators, and `SharedPreferences` completion persistence |
 
 ### Navigation Flow
 
@@ -165,4 +168,4 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`6` tests passed across `widget_test.dart`, `design_system_test.dart`, & `splash_screen_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`8` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, & `onboarding_screen_test.dart`) |

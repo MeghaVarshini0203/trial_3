@@ -1,13 +1,21 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:cashora/app.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({
+      'cashora_onboarding_completed': true,
+    });
+  });
+
   testWidgets('Cashora app shell renders navigation and switches tabs', (
     tester,
   ) async {
     await tester.pumpWidget(const CashoraApp(showSplash: false));
+    await tester.pumpAndSettle();
 
     expect(find.text('Cashora'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
@@ -32,6 +40,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const CashoraApp(showSplash: false));
+    await tester.pumpAndSettle();
 
     final toggleButton = find.byIcon(Icons.dark_mode_outlined);
     expect(toggleButton, findsOneWidget);

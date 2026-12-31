@@ -65,3 +65,22 @@
 - `dart run flutter_launcher_icons`: Passed (`Successfully generated launcher icons`).
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`6` tests passed across `design_system_test.dart`, `splash_screen_test.dart`, and `widget_test.dart`).
+
+---
+
+## Stage 4: Three-Screen Onboarding Flow & Local Completion Persistence
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/services/onboarding_service.dart` (`OnboardingService`) using `SharedPreferences` (`cashora_onboarding_completed`) to read and persist onboarding completion status locally.
+- Created `Source-Code/lib/screens/onboarding_screen.dart` (`OnboardingScreen`) with three pages:
+  1. **ATM Safety Essentials**
+  2. **Fraud Prevention**
+  3. **Know Your Customer Rights**
+- Implemented `PageView` navigation, animated dot page indicators, `Skip` action on pages 1–2, `Next` button, and `Get Started` button on page 3.
+- Integrated onboarding into `Source-Code/lib/app.dart` and added `AppRoutes.onboarding` in `Source-Code/lib/routes/app_routes.dart`.
+- Added `Source-Code/test/onboarding_screen_test.dart` and updated `Source-Code/test/widget_test.dart` and `Source-Code/test/splash_screen_test.dart`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`8` tests passed across `design_system_test.dart`, `onboarding_screen_test.dart`, `splash_screen_test.dart`, and `widget_test.dart`).
