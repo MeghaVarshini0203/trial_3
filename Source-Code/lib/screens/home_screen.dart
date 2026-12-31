@@ -101,6 +101,12 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.bookmarks_outlined),
           ),
           IconButton(
+            tooltip: 'Profile & Settings',
+            onPressed: () =>
+                Navigator.of(context).pushNamed(AppRoutes.settings),
+            icon: const Icon(Icons.settings_outlined),
+          ),
+          IconButton(
             tooltip: widget.themeMode == ThemeMode.dark
                 ? 'Switch to light mode'
                 : 'Switch to dark mode',

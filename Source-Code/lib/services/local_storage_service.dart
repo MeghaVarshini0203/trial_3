@@ -28,6 +28,11 @@ class LocalStorageService {
   static const String _quizAnswersKey = 'cashora_quiz_answers_v1';
   static const String _quizScoreKey = 'cashora_quiz_score_v1';
   static const String _themeModeKey = 'cashora_theme_mode_v1';
+  static const String _textScaleKey = 'cashora_text_scale_v1';
+  static const String _learningReminderKey = 'cashora_learning_reminder_v1';
+  static const String _dailyTipNotifyKey = 'cashora_daily_tip_notify_v1';
+  static const String _reminderHourKey = 'cashora_reminder_hour_v1';
+  static const String _reminderMinuteKey = 'cashora_reminder_minute_v1';
 
   Future<StoredProgressState> loadProgress() async {
     final prefs = await SharedPreferences.getInstance();
@@ -97,5 +102,47 @@ class LocalStorageService {
   Future<void> saveThemeMode(ThemeMode mode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeModeKey, mode.name);
+  }
+
+  Future<double> loadTextScale() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getDouble(_textScaleKey) ?? 1.0;
+  }
+
+  Future<void> saveTextScale(double scale) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(_textScaleKey, scale);
+  }
+
+  Future<({bool learningReminder, bool dailyTip, int hour, int minute})>
+      loadNotificationPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (
+      learningReminder: prefs.getBool(_learningReminderKey) ?? false,
+      dailyTip: prefs.getBool(_dailyTipNotifyKey) ?? false,
+      hour: prefs.getInt(_reminderHourKey) ?? 19,
+      minute: prefs.getInt(_reminderMinuteKey) ?? 0,
+    );
+  }
+
+  Future<void> saveNotificationPrefs({
+    required bool learningReminder,
+    required bool dailyTip,
+    required int hour,
+    required int minute,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_learningReminderKey, learningReminder);
+    await prefs.setBool(_dailyTipNotifyKey, dailyTip);
+    await prefs.setInt(_reminderHourKey, hour);
+    await prefs.setInt(_reminderMinuteKey, minute);
+  }
+
+  Future<void> clearLearningProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_completedLessonsKey);
+    await prefs.remove(_checklistItemsKey);
+    await prefs.remove(_quizAnswersKey);
+    await prefs.remove(_quizScoreKey);
   }
 }

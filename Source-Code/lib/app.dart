@@ -16,6 +16,7 @@ import 'screens/modules_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/progress_dashboard_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/settings_screen.dart';
 import 'screens/solutions_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/local_storage_service.dart';
@@ -42,6 +43,7 @@ class CashoraApp extends StatefulWidget {
 
 class _CashoraAppState extends State<CashoraApp> {
   ThemeMode _themeMode = ThemeMode.system;
+  double _textScale = 1.0;
   int _selectedIndex = 0;
   late bool _showingSplash = widget.showSplash;
   bool _onboardingChecked = false;
@@ -64,11 +66,13 @@ class _CashoraAppState extends State<CashoraApp> {
   Future<void> _loadStartupState() async {
     final completed = await widget.onboardingService.isCompleted();
     final savedTheme = await widget.storageService.loadThemeMode();
+    final savedScale = await widget.storageService.loadTextScale();
     await _progressController.loadAll();
     if (mounted) {
       setState(() {
         _onboardingCompleted = completed;
         _themeMode = savedTheme;
+        _textScale = savedScale;
         _onboardingChecked = true;
       });
     }
@@ -80,13 +84,24 @@ class _CashoraAppState extends State<CashoraApp> {
     });
   }
 
+  void _setThemeMode(ThemeMode mode) {
+    setState(() {
+      _themeMode = mode;
+    });
+    widget.storageService.saveThemeMode(mode);
+  }
+
+  void _setTextScale(double scale) {
+    setState(() {
+      _textScale = scale;
+    });
+    widget.storageService.saveTextScale(scale);
+  }
+
   void _toggleTheme() {
     final nextMode =
         _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
-    setState(() {
-      _themeMode = nextMode;
-    });
-    widget.storageService.saveThemeMode(nextMode);
+    _setThemeMode(nextMode);
   }
 
   void _completeSplash() {
@@ -148,6 +163,13 @@ class _CashoraAppState extends State<CashoraApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: media.copyWith(textScaler: TextScaler.linear(_textScale)),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),
         child: activeScreen,
@@ -182,6 +204,18 @@ class _CashoraAppState extends State<CashoraApp> {
             settings: settings,
             builder: (_) =>
                 ProgressDashboardScreen(progress: _progressController),
+          );
+        }
+        if (settings.name == AppRoutes.settings) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => SettingsScreen(
+              progress: _progressController,
+              themeMode: _themeMode,
+              onChangeThemeMode: _setThemeMode,
+              textScale: _textScale,
+              onChangeTextScale: _setTextScale,
+            ),
           );
         }
         if (settings.name == AppRoutes.solutions) {

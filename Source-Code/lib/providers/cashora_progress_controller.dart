@@ -147,4 +147,13 @@ class CashoraProgressController extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<void> resetAllProgress() async {
+    _exploredModuleIds.clear();
+    _checkedChecklistItems.clear();
+    _quizAnswers.clear();
+    _quizScore = 0;
+    notifyListeners();
+    await storageService.clearLearningProgress();
+  }
 }
