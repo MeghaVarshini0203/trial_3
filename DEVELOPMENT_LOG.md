@@ -389,3 +389,23 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`25` tests passed across all test suites).
+
+---
+
+## Stage 20: Optional Local Learning Reminders & Daily ATM Safety Notifications
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Added `flutter_local_notifications: ^19.0.0` and `timezone: ^0.10.1` to `Source-Code/pubspec.yaml`.
+- Configured Android compatibility:
+  - Added `<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>` in `Source-Code/android/app/src/main/AndroidManifest.xml`.
+  - Enabled `isCoreLibraryDesugaringEnabled = true` and added `com.android.tools:desugar_jdk_libs:2.1.4` in `Source-Code/android/app/build.gradle.kts`.
+- Created `Source-Code/lib/services/notification_service.dart` (`NotificationBackend`, `FlutterLocalNotificationBackend`, `NotificationService`) handling permission requests, daily scheduled learning reminders (`id: 1001`), daily ATM safety tips (`id: 1002`), and cancellation when disabled.
+- Updated `Source-Code/lib/screens/settings_screen.dart` with `Reminder Time` picker (`showTimePicker`) and `NotificationService.applyPreferences(...)`.
+- Added `Source-Code/test/notification_service_test.dart`, updated `Source-Code/test/settings_screen_test.dart`, and updated `README.md`.
+
+### Verification
+- `flutter pub get`: Passed.
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`27` tests passed across all test suites).
+- `flutter build apk --debug`: Passed (`Built build\app\outputs\flutter-apk\app-debug.apk`).

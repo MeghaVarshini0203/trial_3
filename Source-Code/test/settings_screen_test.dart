@@ -61,6 +61,8 @@ void main() {
       );
       await tester.tap(find.text('Learning Reminders'));
       await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(
         find.text('Reset Learning Progress'),
