@@ -188,3 +188,26 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`14` tests passed across all test suites).
+
+---
+
+## Stage 10: Emergency Guide & Verified Indian Reporting Channels
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Verified Indian cybercrime and banking emergency channels:
+  - **National Cyber Crime Helpline:** `1930` (24x7 toll-free) and `https://cybercrime.gov.in` (Ministry of Home Affairs / I4C).
+  - **RBI Integrated Ombudsman Portal & Helpline:** `https://cms.rbi.org.in` and `14448`.
+  - **Emergency Police / Public Safety:** `112`.
+- Created `Source-Code/lib/models/emergency_guide.dart` (`EmergencyScenario` and `ReportingChannel`) covering:
+  - **Suspected ATM Fraud**
+  - **Lost or Stolen Card**
+  - **Suspicious ATM Activity**
+  - **Unauthorized Transactions**
+- Created `Source-Code/lib/screens/emergency_guide_screen.dart` (`EmergencyGuideScreen`) with a prominent **Zero Sensitive Data Rule** banner, immediate-action sheets, bank-contact guidance (never requesting PINs, OTPs, CVVs, or passwords), and verified Indian reporting channels.
+- Registered `AppRoutes.emergency` in `app_routes.dart` & `app.dart`, and added `Emergency Guide` quick action in `home_screen.dart`.
+- Added `Source-Code/test/emergency_guide_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`15` tests passed across all test suites).
