@@ -89,6 +89,7 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 | **Global Search** | `lib/models/global_search_item.dart`, `lib/screens/global_search_screen.dart` | Unified search across Lessons, Fraud Types, Customer Rights, ATM Solutions, and Safety Tips with suggestions, badged results, and empty-state recovery |
 | **Daily Safety Tips** | `lib/models/daily_safety_tip.dart`, `lib/screens/daily_tips_screen.dart` | Categorized daily & previous ATM safety tips with Navy/Teal featured card, bookmark toggles, and clipboard sharing |
 | **Progress Dashboard** | `lib/models/achievement.dart`, `lib/screens/progress_dashboard_screen.dart` | Overall readiness percentage, completed lessons, quiz score/accuracy, checklist stats, and unlockable achievements |
+| **Gamification & Rewards** | `lib/models/gamification_state.dart`, `lib/services/gamification_service.dart`, `lib/screens/gamification_screen.dart` | XP points, 5 progression levels (`ATM Novice` to `Cashora Master`), daily streaks, badges, challenges, and idempotent duplicate-reward prevention (`cashora_claimed_rewards_v1`) |
 | **Local Storage Architecture** | `lib/services/local_storage_service.dart`, `lib/services/bookmark_service.dart`, `lib/services/onboarding_service.dart`, `lib/services/learning_guide_service.dart` | Persistent `SharedPreferences` storage for onboarding, bookmarks (`cashora_bookmarks_v1`), learning guide, completed lessons (`cashora_completed_lessons_v1`), checklist (`cashora_checklist_items_v1`), quiz results (`cashora_quiz_answers_v1`, `cashora_quiz_score_v1`), and theme setting (`cashora_theme_mode_v1`) |
 | **Profile & Settings** | `lib/screens/settings_screen.dart` | Learning statistics & achievements summary, `System`/`Light`/`Dark` theme selector, global text-size scaling (`0.9x`–`1.3x`), notification preferences, and reset-progress confirmation |
 | **Local Notifications** | `lib/services/notification_service.dart`, `android/app/src/main/AndroidManifest.xml`, `android/app/build.gradle.kts` | Optional local learning reminders & daily ATM safety notifications via `flutter_local_notifications` (`POST_NOTIFICATIONS`, core library desugaring, reminder time picker) |
@@ -186,7 +187,7 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`36` tests passed across all 24 test files including `activities_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`38` tests passed across all 25 test files including `gamification_test.dart`) |
 | Android Compatibility Build | `flutter build apk --debug` | Passed (`app-debug.apk` built cleanly with `flutter_local_notifications` & desugaring) |
 
 ---

@@ -497,3 +497,19 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`36` tests passed across all test suites).
+
+---
+
+## Stage 26: Gamification (Points, Badges, Streaks, Levels & Duplicate-Reward Prevention)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/gamification_state.dart` (`GamificationLevel` 5 tiers from `ATM Novice` to `Cashora Master`, `GamificationChallenge`, `GamificationBadge`).
+- Created `Source-Code/lib/services/gamification_service.dart` (`GamificationService`) persisting XP points, daily streaks, and claimed reward IDs in `SharedPreferences`, with idempotent `claimReward(...)` strictly preventing duplicate reward claims.
+- Created `Source-Code/lib/screens/gamification_screen.dart` (`GamificationScreen`) displaying current level, XP progress bar, daily streak, badges, and claimable challenges.
+- Registered `AppRoutes.rewards` in `app_routes.dart` & `app.dart`, and added `Rewards & Streaks` quick action in `home_screen.dart`.
+- Added `Source-Code/test/gamification_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`38` tests passed across all test suites).

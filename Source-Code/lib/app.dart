@@ -12,6 +12,7 @@ import 'screens/customer_rights_screen.dart';
 import 'screens/daily_tips_screen.dart';
 import 'screens/emergency_guide_screen.dart';
 import 'screens/fraud_awareness_screen.dart';
+import 'screens/gamification_screen.dart';
 import 'screens/global_search_screen.dart';
 import 'screens/help_faq_screen.dart';
 import 'screens/home_screen.dart';
@@ -253,6 +254,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const ActivitiesScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.rewards) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => GamificationScreen(progress: _progressController),
           );
         }
         if (settings.name == AppRoutes.solutions) {
