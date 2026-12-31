@@ -167,3 +167,24 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`13` tests passed across all test suites).
+
+---
+
+## Stage 9: Step-by-Step ATM Issue Solutions
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/atm_solution.dart` (`AtmSolution` catalog) with urgency tags, RBI/action timelines, and step-by-step checklists for 6 scenarios:
+  1. **Cash Not Received**
+  2. **Incorrect Cash Dispensed**
+  3. **Retained Card**
+  4. **Failed Transaction**
+  5. **Suspicious ATM Activity**
+  6. **Unauthorized Withdrawals**
+- Created `Source-Code/lib/screens/solutions_screen.dart` (`SolutionsScreen` and interactive `_SolutionStepsPage` with live step-completion progress bar, `Reset` action, and direct link to `CustomerRightsScreen`).
+- Registered `AppRoutes.solutions` in `Source-Code/lib/routes/app_routes.dart` and `Source-Code/lib/app.dart`, and added the `ATM Issue Solutions` quick action in `Source-Code/lib/screens/home_screen.dart`.
+- Added `Source-Code/test/solutions_screen_test.dart` and documented the solution flow in `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`14` tests passed across all test suites).
