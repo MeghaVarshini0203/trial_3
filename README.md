@@ -90,13 +90,13 @@ Cashora uses a centralized Material Design 3 design system built around **Navy B
 
 ```mermaid
 flowchart LR
-    Root["/ (Root Shell)"] --> Home["Home (/home)"]
-    Root --> Modules["Modules (/modules)"]
-    Root --> Checklist["Checklist (/checklist)"]
-    Root --> Quiz["Quiz (/quiz)"]
-    Home -- "Safety Modules CTA / Pillar" --> Modules
-    Home -- "Pre-Visit Checklist Pillar" --> Checklist
-    Home -- "Take Quiz CTA / Pillar" --> Quiz
+    Root["/ (Root Shell)"] --> Splash["Splash (/splash)"]
+    Splash -- "First Launch" --> Onboarding["Onboarding (/onboarding)"]
+    Splash -- "Returning User" --> Home["Home (/home)"]
+    Onboarding -- "Skip / Get Started" --> Home
+    Home -- "Search / Category / Safety Modules" --> Modules["Modules (/modules)"]
+    Home -- "Pre-Visit Checklist / Progress Chip" --> Checklist["Checklist (/checklist)"]
+    Home -- "Take Quiz / Progress Chip" --> Quiz["Quiz (/quiz)"]
     Modules -- "Tap Module Card" --> Sheet["Modal Bottom Sheet<br/>Step-by-Step Guidance"]
 ```
 
@@ -168,4 +168,4 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`8` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, & `onboarding_screen_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`10` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, & `dashboard_test.dart`) |

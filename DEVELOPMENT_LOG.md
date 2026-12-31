@@ -84,3 +84,25 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`8` tests passed across `design_system_test.dart`, `onboarding_screen_test.dart`, `splash_screen_test.dart`, and `widget_test.dart`).
+
+---
+
+## Stage 5: Cashora Dashboard, Search, Categories, Daily Tip & Live Progress
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/safety_module.dart` (`SafetyModule` catalog and category definitions).
+- Created `Source-Code/lib/providers/cashora_progress_controller.dart` (`CashoraProgressController`) to synchronize explored modules, checklist completion, quiz score, and category filtering across screens.
+- Developed `Source-Code/lib/screens/home_screen.dart` with:
+  - Welcome hero section with privacy notice and primary CTAs
+  - Live search bar filtering `SafetyModule.catalog` with clear action and direct category navigation
+  - Live safety progress summary card (`Modules`, `Checklist`, `Quiz` chips + overall percentage bar)
+  - Rotating Daily Safety Tip card with functional `Next Tip` button
+  - Learning Categories grid (`Hardware Safety`, `PIN Protection`, `Personal Safety`, `Emergency Response`) navigating directly to filtered `ModulesScreen`
+  - Quick Actions (`Pre-Visit Checklist`, `Take Safety Quiz`)
+- Connected `ModulesScreen`, `ChecklistScreen`, `QuizScreen`, and `CashoraApp` to `CashoraProgressController`.
+- Added `Source-Code/test/dashboard_test.dart` and updated `Source-Code/README.md` navigation flow diagram.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`10` tests passed across `dashboard_test.dart`, `design_system_test.dart`, `onboarding_screen_test.dart`, `splash_screen_test.dart`, and `widget_test.dart`).
