@@ -54,6 +54,7 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String modules = '/modules';
   static const String fraud = '/fraud';
+  static const String rights = '/rights';
   static const String checklist = '/checklist';
   static const String quiz = '/quiz';
 }

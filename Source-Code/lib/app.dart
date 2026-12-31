@@ -4,6 +4,7 @@ import 'providers/cashora_progress_controller.dart';
 import 'core/app_constants.dart';
 import 'routes/app_routes.dart';
 import 'screens/checklist_screen.dart';
+import 'screens/customer_rights_screen.dart';
 import 'screens/fraud_awareness_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/modules_screen.dart';
@@ -137,6 +138,12 @@ class _CashoraAppState extends State<CashoraApp> {
         child: activeScreen,
       ),
       onGenerateRoute: (settings) {
+        if (settings.name == AppRoutes.rights) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const CustomerRightsScreen(),
+          );
+        }
         final tabIndex = switch (settings.name) {
           AppRoutes.modules => CashoraTab.modules.index,
           AppRoutes.fraud => CashoraTab.fraud.index,

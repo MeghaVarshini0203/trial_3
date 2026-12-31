@@ -179,6 +179,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPressed: () => widget.onNavigateTab(CashoraTab.fraud),
                   ),
                   CashoraSecondaryButton(
+                    label: 'Customer Rights (RBI)',
+                    icon: Icons.account_balance_outlined,
+                    onPressed: () =>
+                        Navigator.of(context).pushNamed(AppRoutes.rights),
+                  ),
+                  CashoraSecondaryButton(
                     label: 'Take Safety Quiz',
                     icon: Icons.quiz_outlined,
                     onPressed: () => widget.onNavigateTab(CashoraTab.quiz),
