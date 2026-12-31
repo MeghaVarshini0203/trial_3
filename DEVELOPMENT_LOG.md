@@ -527,3 +527,19 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`38` tests passed across all test suites).
+
+---
+
+## Stage 28: Secure Authentication & Session Management
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/auth_user.dart` (`AuthUser`) and `Source-Code/lib/services/auth_service.dart` (`AuthService`, `AuthResult`, `ExternalAuthProvider` hook for optional Google/Firebase Sign-In).
+- Implemented registration, login, logout, password reset, email verification, Remember Me, and session restoration using salted iterative password hashing (never storing plain-text passwords or banking credentials) and preserving all learning data on logout.
+- Created `Source-Code/lib/screens/auth_screen.dart` (`AuthScreen`) with Login/Register/Reset segmented view, validation, password visibility toggle, Remember Me checkbox, email verification actions, and optional Google Sign-In button.
+- Registered `AppRoutes.auth` in `app_routes.dart` & `app.dart`, and linked from `home_screen.dart` and `settings_screen.dart`.
+- Added `Source-Code/test/auth_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`40` tests passed across all test suites).
