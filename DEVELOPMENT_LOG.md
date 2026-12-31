@@ -349,3 +349,24 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`23` tests passed across all test suites).
+
+---
+
+## Stage 18: Unified Persistent Local Storage Architecture
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/services/local_storage_service.dart` (`StoredProgressState` and `LocalStorageService`) backed by `shared_preferences` while preserving all existing user-data keys:
+  - `cashora_onboarding_completed` (`OnboardingService`)
+  - `cashora_bookmarks_v1` (`BookmarkService`)
+  - `cashora_learning_guide_completed` (`LearningGuideService`)
+  - `cashora_completed_lessons_v1` (completed lesson IDs)
+  - `cashora_checklist_items_v1` (checked checklist indices)
+  - `cashora_quiz_answers_v1` & `cashora_quiz_score_v1` (quiz answers & score)
+  - `cashora_theme_mode_v1` (`light`, `dark`, or `system` theme setting)
+- Connected `CashoraProgressController` (`loadAll()`, `loadProgress()`, and automatic save calls on lesson, checklist, quiz, and bookmark updates) and `CashoraApp` (startup hydration and persisted `ThemeMode` toggling).
+- Added `Source-Code/test/local_storage_test.dart` and documented models and storage architecture in `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`24` tests passed across all test suites).
