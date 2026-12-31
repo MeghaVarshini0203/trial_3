@@ -370,3 +370,22 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`24` tests passed across all test suites).
+
+---
+
+## Stage 19: Profile & Settings Screen
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/screens/settings_screen.dart` (`SettingsScreen`) with:
+  - Profile summary card showing readiness percentage, unlocked achievements, completed lessons, quiz score, and saved bookmarks, plus navigation to `ProgressDashboardScreen`
+  - Theme selector (`System`, `Light`, `Dark`) persisted via `LocalStorageService`
+  - Global text-size selector (`Compact 0.9x`, `Standard 1.0x`, `Large 1.15x`, `XL 1.3x`) applied via `MediaQuery.textScaler` in `CashoraApp`
+  - Notification preference switches (`Learning Reminders`, `Daily ATM Safety Tip`)
+  - `Reset Learning Progress` button with confirmation dialog (`AlertDialog`) that clears completed lessons, checklist items, and quiz scores while preserving bookmarks
+- Registered `AppRoutes.settings` in `app_routes.dart` & `app.dart`, and added `Profile & Settings` icon button in `home_screen.dart`.
+- Added `Source-Code/test/settings_screen_test.dart` and updated `README.md`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`25` tests passed across all test suites).
