@@ -128,3 +128,24 @@
 ### Verification
 - `flutter analyze`: Passed (`No issues found!`).
 - `flutter test`: Passed (`11` tests passed across all test suites).
+
+---
+
+## Stage 7: ATM Fraud Awareness Module (Warning Signs & Prevention Tips)
+**Date:** 2026-12-31
+
+### Changes Implemented
+- Created `Source-Code/lib/models/fraud_threat.dart` (`FraudThreat` catalog) covering 6 ATM fraud types with severity levels (`Critical` / `High Risk`), `warningSigns`, and `preventionTips`:
+  1. **Card Trapping**
+  2. **Card Skimming**
+  3. **Shoulder Surfing**
+  4. **Fake Assistance**
+  5. **Suspicious Devices**
+  6. **ATM & Banking Phishing**
+- Created `Source-Code/lib/screens/fraud_awareness_screen.dart` (`FraudAwarenessScreen`) with severity filter chips (`All`, `Critical`, `High Risk`) and scrollable detail sheets displaying **Warning Signs** and **Prevention Tips**.
+- Added `CashoraTab.fraud` and `AppRoutes.fraud` in `Source-Code/lib/routes/app_routes.dart`, wired `FraudAwarenessScreen` in `Source-Code/lib/app.dart`, and added a `Fraud Awareness` quick action button in `Source-Code/lib/screens/home_screen.dart`.
+- Added `Source-Code/test/fraud_awareness_test.dart`.
+
+### Verification
+- `flutter analyze`: Passed (`No issues found!`).
+- `flutter test`: Passed (`12` tests passed across all test suites).

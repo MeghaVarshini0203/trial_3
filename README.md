@@ -95,6 +95,7 @@ flowchart LR
     Splash -- "Returning User" --> Home["Home (/home)"]
     Onboarding -- "Skip / Get Started" --> Home
     Home -- "Search / Category / Safety Modules" --> Modules["Modules (/modules)"]
+    Home -- "Fraud Awareness Quick Action" --> Fraud["Fraud (/fraud)"]
     Home -- "Pre-Visit Checklist / Progress Chip" --> Checklist["Checklist (/checklist)"]
     Home -- "Take Quiz / Progress Chip" --> Quiz["Quiz (/quiz)"]
     Modules -- "Tap Module Card" --> Sheet["Modal Bottom Sheet<br/>Step-by-Step Guidance"]
@@ -168,4 +169,4 @@ flutter run
 |---|---|---|
 | Dependencies | `flutter pub get` | Passed |
 | Static Analysis | `flutter analyze` | Passed (`No issues found!`) |
-| Widget & Unit Tests | `flutter test` | Passed (`11` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, & `modules_screen_test.dart`) |
+| Widget & Unit Tests | `flutter test` | Passed (`12` tests passed across `widget_test.dart`, `design_system_test.dart`, `splash_screen_test.dart`, `onboarding_screen_test.dart`, `dashboard_test.dart`, `modules_screen_test.dart`, & `fraud_awareness_test.dart`) |
