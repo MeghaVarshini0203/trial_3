@@ -10,6 +10,7 @@ import 'screens/home_screen.dart';
 import 'screens/modules_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/solutions_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/onboarding_service.dart';
 import 'theme/app_theme.dart';
@@ -142,6 +143,12 @@ class _CashoraAppState extends State<CashoraApp> {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => const CustomerRightsScreen(),
+          );
+        }
+        if (settings.name == AppRoutes.solutions) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const SolutionsScreen(),
           );
         }
         final tabIndex = switch (settings.name) {
