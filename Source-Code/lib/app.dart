@@ -16,6 +16,7 @@ import 'screens/modules_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/progress_dashboard_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/reference_library_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/solutions_screen.dart';
 import 'screens/splash_screen.dart';
@@ -216,6 +217,12 @@ class _CashoraAppState extends State<CashoraApp> {
               textScale: _textScale,
               onChangeTextScale: _setTextScale,
             ),
+          );
+        }
+        if (settings.name == AppRoutes.references) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => const ReferenceLibraryScreen(),
           );
         }
         if (settings.name == AppRoutes.solutions) {
